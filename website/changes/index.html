@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website mới: 7 thay đổi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<!--
+  Each scene is a 960x540 stage with a deterministic timeline: "Bây giờ" (live-site screenshot, highlight)
+  -> blue wipe -> "Sau khi đổi" (animated mock). ?capture=1&scene=N shows one stage; window.__seek(ms) renders
+  a frame (capture_gifs.py writes gif/<n>.gif). Screenshots: current/ (capture_current.py) and scenes/.
+-->
+<style>
+:root{--blue:#1350DE;--deep:#0D25BF;--light:#45ACFE;--yellow:#FFDF8F;--ink:#16203a;--muted:#5d6782;--line:#e3e8f4;--soft:#f5f7fd;--bg:#fff;--ok:#13915a;--bad:#c2372b;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{padding:56px 0 24px;position:relative;overflow:hidden}
+header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(#dfe6f7 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%);z-index:-1}
+.kick{font:500 12px var(--mono);letter-spacing:.06em;color:var(--blue)}
+h1{font:800 clamp(32px,5vw,52px)/1.06 Dosis,sans-serif;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--muted);font-size:17px;max-width:720px}
+.big3{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.big3 div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.big3 b{display:block;font:700 18px Dosis}
+.big3 span{font-size:14px;color:var(--muted)}
+.how{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.pill{font:500 11px var(--mono);border-radius:999px;padding:4px 10px;letter-spacing:.04em}
+.pill.now{background:#2a3350;color:#fff}.pill.aft{background:var(--blue);color:#fff}
+
+.toc{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.toc a{flex:none;font:500 12px var(--mono);color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff}
+.toc a:hover{color:var(--blue);border-color:#c5d4fa}
+
+.scene{padding:44px 0 10px;scroll-margin-top:56px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font:700 18px Dosis;display:grid;place-items:center}
+.sh h2{font:800 clamp(22px,3vw,30px)/1.15 Dosis}
+.sh p{color:var(--muted);font-size:15.5px;margin-top:2px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(13,37,191,.45),0 0 0 1px rgba(19,80,222,.1);background:#fff;cursor:pointer}
+.frame .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink)}
+.meta .dl{margin-left:auto;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 11px;color:var(--ink)}
+.also{font:800 22px Dosis;margin:26px 0 12px}
+.full-frame.fixed{min-height:0}
+.meta .dl + .dl{margin-left:0}
+.full-now{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.full-now img{width:220px;min-width:0;flex:0 1 220px;border-radius:10px;border:1px solid var(--line);display:block}
+.full-now .pill{white-space:nowrap}
+.full-now .arr{font:700 22px Lato;color:var(--blue)}
+.full-frame{width:100%;border:0;display:block;border-radius:18px;box-shadow:0 24px 60px -30px rgba(13,37,191,.45),0 0 0 1px rgba(19,80,222,.1);background:#fff;min-height:600px}
+.grp{margin:60px 0 -10px;font:800 clamp(24px,3vw,32px) Dosis;border-top:1px solid var(--line);padding-top:36px}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);width:0}
+
+/* ---------- stage ---------- */
+.stage{width:960px;height:540px;position:relative;overflow:hidden;background:#fff;font-size:15px;color:var(--ink)}
+.layer{position:absolute;inset:0;overflow:hidden}
+.bimg{position:absolute;left:0;top:0;width:960px;transform-origin:50% 50%}
+.hl{position:absolute;border:2px solid var(--blue);border-radius:12px;transition:none}
+.wipe{position:absolute;top:0;bottom:0;width:100%;background:linear-gradient(90deg,var(--deep),var(--blue) 60%,var(--light));z-index:20}
+.phase{position:absolute;left:18px;top:16px;z-index:25;font:500 12px var(--mono);letter-spacing:.06em;padding:6px 12px;border-radius:999px;color:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.endfade{position:absolute;inset:0;background:#fff;z-index:30;pointer-events:none}
+.after-bg{position:absolute;inset:0;background:linear-gradient(160deg,#f7f9ff,#eaf0fe)}
+.dots-bg{position:absolute;inset:0;background:radial-gradient(#d9e1f5 1px,transparent 1px) 0 0/20px 20px;opacity:.7}
+.card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 16px 40px -20px rgba(22,32,58,.4),0 0 0 1px rgba(19,80,222,.08)}
+.mono{font:500 11px var(--mono);letter-spacing:.05em;color:var(--muted)}
+.cursor{position:absolute;width:22px;height:22px;z-index:24;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.tick{display:inline-block;width:16px;height:16px;border-radius:50%;background:#22b573 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px;vertical-align:-3px;flex:none}
+.spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #c9d3ec;border-top-color:var(--blue);vertical-align:-3px;flex:none}
+.caret{display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px}
+
+/* tables below */
+.part{padding:56px 0 10px}
+.part h2{font:800 clamp(24px,3vw,32px) Dosis;margin-bottom:6px}
+.part p.s{color:var(--muted);margin-bottom:18px}
+table.pages{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.pages td,.pages th{padding:10px 12px;border-top:1px solid #eef1f7;vertical-align:top;text-align:left}
+.pages tr:first-child th{border-top:0;background:var(--soft);font:500 11px var(--mono);color:var(--muted)}
+.pages td:first-child{font-weight:700;white-space:nowrap}
+.pages .n{font:500 11px var(--mono);color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps div{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.steps div:first-child{background:#eef2fd;border-color:#d6e1fb}
+.steps b{display:block;font:700 17px Dosis;margin:2px 0 4px}
+.steps span{font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:40px}
+
+body.capture{background:#fff}
+body.capture .page{display:none}
+body.capture #cap{position:fixed;left:0;top:0}
+.bypage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.bypage a.pg{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-decoration:none;color:var(--ink)}
+.bypage a.pg:hover{border-color:#c5d4fa}
+.bypage img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.bypage .in{padding:10px 12px 12px}
+.bypage b{font:700 17px Dosis;display:block}
+.bypage .v{font:500 11px var(--mono);color:var(--muted)}
+.bypage .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.bypage .ch span{font-size:12px;border-radius:999px;padding:3px 9px;background:#eef2fd;color:var(--blue);font-weight:700;white-space:nowrap}
+.part.map{padding:36px 0 0}
+.part.map h2{font:800 clamp(22px,3vw,28px) Dosis}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pair .lab{display:inline-block;margin-bottom:6px}
+.pair .mini{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#fff}
+.pair .mini.aft{border:2px solid var(--blue)}
+.pair .mini .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.pair .phase,.pair .endfade{display:none}
+.anim{font:500 11px var(--mono);color:var(--muted);margin:4px 0 6px}
+@media (max-width:760px){.bypage{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.big3,.steps{grid-template-columns:1fr 1fr}.pages td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><div class="wrap">
+  <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026</div>
+  <h1>Website mới: <em>9 thay đổi</em></h1>
+  <p class="lead">Mỗi thay đổi có hai ảnh cạnh nhau: bên trái là trang live hôm nay (chỗ sẽ đổi khoanh xanh), bên phải là sau khi đổi. Ngay dưới là cảnh động chạy từ bây giờ sang sau khi đổi; bấm vào khung để xem lại.</p>
+  <div class="big3">
+    <div><b>1. Nói rõ AI + automation</b><span>Từ tiêu đề đầu trang đến từng trang con</span></div>
+    <div><b>2. Cho bấm thử nhiều hơn</b><span>Demo sản phẩm, AI, đơn hàng chạy ngay trên trang</span></div>
+    <div><b>3. Trang con rõ hơn</b><span>Integrations, Features, Pricing</span></div>
+    <div><b>4. Giao diện gọn hơn</b><span>Nút cài luôn thấy trên điện thoại, so sánh ngắn trước khi cài</span></div>
+  </div>
+  <div class="how"><span class="pill now">BÂY GIỜ</span> → <span class="pill aft">SAU KHI ĐỔI</span> · mỗi cảnh có GIF để gửi team</div>
+</div></header>
+<nav class="toc"><div class="wrap" id="toc"></div></nav>
+<section class="part map" id="map"><div class="wrap">
+  <h2>Đổi ở trang nào</h2>
+  <p class="s" style="color:var(--muted)">Bấm số để tới thay đổi đó.</p>
+  <div class="bypage" id="bypage"></div>
+</div></section>
+<main class="wrap" id="scenes"></main>
+
+<section class="part" id="order"><div class="wrap">
+  <h2>Thứ tự làm</h2>
+  <p class="s">Làm trên bản copy của theme, không đụng theme live.</p>
+  <div class="steps">
+    <div><span class="mono">BƯỚC 1</span><b>Sửa nhanh</b><span>"Personlizer", "Affliate", H1 trùng ở Boundless; số chưa có nguồn (40 hours, 65%, EU 15M+ / $450M / #1, Enterprise 900K, 60% lower fees); số đối tác lệch (22+ / 30+ / 35+). Không cần thiết kế.</span></div>
+    <div><span class="mono">BƯỚC 2</span><b>Trang chủ</b><span>Thay đổi 1 và 4</span></div>
+    <div><span class="mono">BƯỚC 3</span><b>Shopify, Boundless, Features</b><span>Thay đổi 2, 3, 6 và 8</span></div>
+    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 5, 7 và 9</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Phần "Bây giờ" là ảnh chụp teeinblue.com ngày 21/12/2026. Phần "Sau khi đổi" là minh hoạ, không lặp những gì site đã có (trang Hey AI, section MCP ở Enterprise, bảng AI ở Compare, demo ở trang chủ và Etsy, Design Studio sandbox ở Features).</div></footer>
+</div>
+<div id="cap"></div>
+
+<script>
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pop=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const typeIn=(s,t,a,b)=>s.slice(0,Math.floor(s.length*prog(t,a,b)));
+const h=(tag,cls,html,style)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)e.style.cssText=style;return e};
+const CUR='<svg viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.4 1.3L9.6 19z" fill="#16203a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+const B0=4600,W1=4950,A0=5300; // before ends, wipe midpoint, after starts (after phase plays at sc.speed, default 1.5x slower)
+
+// shared mug design
+function design(name,font="Dancing Script",color="#1350DE"){
+  const len=Math.max(name.length,1), fs=Math.min(92,560/(len*0.62))*(font==="Dancing Script"?1:0.78);
+  return `<g transform="translate(165 62)" fill="${color}"><ellipse cx="0" cy="12" rx="17" ry="14"/><ellipse cx="-20" cy="-8" rx="7" ry="9" transform="rotate(-18 -20 -8)"/><ellipse cx="-7" cy="-18" rx="7" ry="9.5"/><ellipse cx="7" cy="-18" rx="7" ry="9.5"/><ellipse cx="20" cy="-8" rx="7" ry="9" transform="rotate(18 20 -8)"/></g>
+  <text x="165" y="${150+fs*0.18}" text-anchor="middle" font-family="${font}" font-weight="700" font-size="${fs}" fill="${color}">${name}</text>
+  <text x="165" y="205" text-anchor="middle" font-family="Lato" font-weight="700" font-size="13" letter-spacing="4" fill="#16203a" opacity=".75">GOOD DOG CLUB</text>`;
+}
+const mugSvg=(name,font,color,a=1,s=1)=>`<g opacity="${a}" transform="translate(458 470) scale(${1.2*s}) translate(-165 -120)">${design(name,font,color)}</g>`;
+
+/* ================= SCENES ================= */
+const SCENES=[];
+
+/* 1. Hero AI: the real ai-hero page (motion/ai-hero.html?embed=1) in an iframe; shows the headline, slides to the demo, then
+   drives the demo timeline by postMessage seek (capture_gifs.py seeks the frame directly). Demo top = 532px at 1280 wide. */
+SCENES.push({key:"hero",title:"Hero AI: Claude tạo sản phẩm ngay trên trang chủ",lead:"Đầu trang chủ: tiêu đề nói AI + automation, ngay dưới là cảnh Claude tạo một sản phẩm từ một câu chat, rồi khách gõ tên thấy ngay và đặt hàng ra file in.",where:"Trang chủ (và biến thể cho Shopify, Etsy, Boundless)",proto:["../motion/ai-hero.html","Mở bản đầy đủ (ai-hero)"],
+ speed:1,afterLen:26300,full:"../motion/ai-hero.html?embed=1",
+ before:{img:"current/home.jpg",box:[168,132,624,156]},
+ after:{
+  build(L){L.innerHTML=`<div style="position:absolute;inset:0;background:#fff"></div><div data-k="wrap" style="position:absolute;left:0;top:0;width:1280px;height:1400px;transform-origin:0 0;transform:scale(.75)"><iframe data-k="fr" src="../motion/ai-hero.html?embed=1" style="width:1280px;height:1400px;border:0;display:block" scrolling="no"></iframe></div>`;},
+  render(L,t,q){q("wrap").style.transform=`translateY(${-401*ease(prog(t,2400,3300))}px) scale(.75)`;
+   const ht=400+Math.max(0,t-3300);const f=q("fr");if(f&&f.contentWindow)f.contentWindow.postMessage({seek:ht},"*");window.__heroT=ht}}});
+
+/* ---------- helpers for the subpage scenes ---------- */
+function curAt(P,t){let x=P[0][1],y=P[0][2];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(t>=b[0]){x=b[1];y=b[2]}else if(t>=a[0]){const k=ease(prog(t,a[0],b[0]));x=a[1]+(b[1]-a[1])*k;y=a[2]+(b[2]-a[2])*k;break}}return [x,y]}
+const clickRing=(t,at)=>t>=at&&t<at+450?`<span style="position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);opacity:${1-prog(t,at,at+450)};transform:scale(${0.5+prog(t,at,at+450)})"></span>`:"";
+
+/* where an element sits inside the 960x540 stage, whatever the stage's scale */
+function posOf(L, el){ const sr = L.getBoundingClientRect(), k = sr.width / 960 || 1, r = el.getBoundingClientRect(); return [(r.left - sr.left) / k + r.width / k / 2, (r.top - sr.top) / k + r.height / k / 2]; }
+const browser = (url) => `<div class="card" style="left:36px;top:22px;width:888px;height:496px;overflow:hidden"><div style="height:34px;background:#f3f5fa;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px"><i style="width:9px;height:9px;border-radius:50%;background:#dfe3ec"></i><i style="width:9px;height:9px;border-radius:50%;background:#dfe3ec"></i><i style="width:9px;height:9px;border-radius:50%;background:#dfe3ec"></i><span data-k="url" style="margin-left:14px;font:500 12px var(--mono);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 12px">${url}</span></div></div>`;
+
+/* 2. Typeable demo on the Shopify and Boundless pages */
+SCENES.push({key:"demo",title:"Demo gõ thử ở trang Shopify và Boundless",lead:"Trang chủ và Etsy đã cho khách gõ thử. Trang Shopify (đầu trang đang là video) và Boundless thì chưa: đặt cùng widget demo đó vào đầu hai trang này.",where:"Shopify, Boundless",proto:["../motion/product-cluster.html","Prototype lưới sản phẩm (product-cluster)"],
+ before:{img:"current/shopify.jpg",box:[236,372,490,168]},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>${browser("teeinblue.com/pages/shopify")}
+   <div style="position:absolute;left:36px;right:36px;top:66px;text-align:center"><div data-k="eye" class="mono" style="color:var(--blue)"></div><div data-k="h" style="font:800 26px/1.1 Dosis;margin-top:4px"></div></div>
+   <div style="position:absolute;left:150px;top:150px;width:660px;height:340px;border:1px solid var(--line);border-radius:16px;background:var(--soft);display:flex;gap:22px;padding:18px">
+     <div style="position:relative;width:300px;height:300px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)"><img src="scenes/mug-blank.jpg" style="width:100%;display:block"><svg viewBox="0 0 900 900" style="position:absolute;inset:0;mix-blend-mode:multiply" data-k="svg"></svg></div>
+     <div style="flex:1;position:relative">
+       <div class="mono">TRY IT · LIVE PREVIEW</div>
+       <div style="font-weight:700;font-size:13px;margin:12px 0 6px">Your dog's name</div>
+       <div data-k="field" style="border:1.5px solid var(--blue);border-radius:10px;padding:9px 12px;font-size:16px;background:#fff;min-height:42px"></div>
+       <div style="font-weight:700;font-size:13px;margin:12px 0 6px">Font</div><div data-k="fonts" style="display:flex;gap:6px"></div>
+       <div style="font-weight:700;font-size:13px;margin:12px 0 6px">Color</div><div data-k="cols" style="display:flex;gap:8px"></div>
+       <div data-k="atc" style="margin-top:16px;text-align:center;background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:11px">Add to cart</div>
+       <div data-k="toast" style="margin-top:10px;display:flex;gap:8px;align-items:center;font-size:13px"><span class="tick"></span><b>Print-ready file generated</b></div>
+     </div></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`;},
+  render(L,t,q){
+   const bnd=t>=5300;
+   q("url").textContent=bnd?"teeinblue.com/pages/boundless":"teeinblue.com/pages/shopify";
+   q("eye").textContent=bnd?"TEEINBLUE BOUNDLESS · WOO, MAGENTO, SHOPLINE…":"TEEINBLUE FOR SHOPIFY";
+   q("h").textContent=bnd?"Sell personalized products anywhere":"Sell personalized Print-On-Demand products with ease";
+   const name=t<500?"":typeIn("Luna",t,500,1200);
+   const FONTS=[["Script","Dancing Script"],["Serif","Georgia"],["Rounded","Dosis"]],fi=t<2300?0:t<3300?2:1;
+   const COLS=["#1350DE","#16203a","#c2372b"],ci=t<3800?0:2;
+   q("field").innerHTML=(name||'<span style="color:#a4adc2">Type a name</span>')+(t<1400?'<span class="caret"></span>':"");
+   q("fonts").innerHTML=FONTS.map((f,i)=>`<span data-f="${i}" style="font-size:13px;border:1.5px solid ${i===fi?'var(--blue)':'var(--line)'};color:${i===fi?'var(--blue)':'var(--ink)'};font-weight:${i===fi?700:400};border-radius:8px;padding:5px 10px;background:#fff">${f[0]}</span>`).join("");
+   q("cols").innerHTML=COLS.map((c,i)=>`<span data-c="${i}" style="width:24px;height:24px;border-radius:50%;background:${c};box-shadow:${i===ci?'0 0 0 3px #fff,0 0 0 5px '+c:'none'}"></span>`).join("");
+   q("svg").innerHTML=mugSvg(name||"Milo",FONTS[fi][1],COLS[ci],name?1:0.35);
+   q("atc").style.background=t>=4300&&t<4500?"var(--deep)":"var(--blue)";
+   q("toast").style.opacity=prog(t,4500,4800);
+   const at=sel=>posOf(L,L.querySelector(sel));
+   const F=at('[data-k="field"]'),R=at('[data-f="2"]'),S=at('[data-f="1"]'),C=at('[data-c="2"]'),A=at('[data-k="atc"]');
+   const P=[[0,F[0]+60,F[1]+40],[400,F[0],F[1]],[1500,F[0],F[1]],[2100,...R],[2300,...R],[2900,...S],[3300,...S],[3600,...C],[3800,...C],[4100,...A],[4500,...A],[6600,A[0]+40,A[1]+60]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,2300)+clickRing(t,3300)+clickRing(t,3800)+clickRing(t,4300);
+  }}});
+
+/* 3. AI for shoppers: sample photos with ready results */
+SCENES.push({key:"ai-shopper",title:"AI cho người mua: bấm là thấy",lead:"Hiện muốn thấy hiệu ứng AI phải tự tải ảnh lên rồi chờ (giới hạn 3 ảnh/giờ). Thêm ảnh mẫu có sẵn kết quả: bấm kiểu nào là thấy ngay trên sản phẩm, ai muốn thì vẫn tải ảnh của mình. Trong cảnh này các kiểu ảnh là bộ lọc minh hoạ, bản thật dùng ảnh AI render sẵn.",where:"Trang chủ, Shopify, Boundless (Etsy không có AI effects)",
+ before:{img:"scenes/home-demo.jpg",box:[494,238,358,262]},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:0;right:0;top:26px;text-align:center"><div class="mono" style="color:var(--blue)">AI PHOTO STYLES · FOR YOUR SHOPPERS</div><div style="font:800 26px Dosis;margin-top:4px">Pick a style, see it on the product</div></div>
+   <div style="position:absolute;left:96px;top:112px;width:200px"><div class="mono">SAMPLE PHOTO</div><div class="card" style="position:relative;margin-top:8px;width:200px;height:256px;overflow:hidden"><img src="scenes/dog.jpg" style="width:100%;display:block"></div>
+     <div data-k="up" style="margin-top:12px;text-align:center;font-weight:700;font-size:13px;color:var(--blue);border:1.5px dashed #b9c9f4;border-radius:10px;padding:8px;background:#f6f8ff">⇪ Or upload your own</div></div>
+   <svg style="position:absolute;left:318px;top:220px" width="70" height="30"><path d="M4 15h52" stroke="#1350DE" stroke-width="3" stroke-dasharray="6 6" data-k="arrow"/><path d="M52 6l10 9-10 9" fill="none" stroke="#1350DE" stroke-width="3"/></svg>
+   <div style="position:absolute;left:404px;top:112px"><div class="mono">ON THE PRODUCT</div>
+     <div style="position:relative;margin-top:8px;width:250px;height:316px;padding:12px;background:#fbf7f0;border:10px solid #c79a6b;border-radius:6px;box-shadow:0 16px 36px -20px rgba(0,0,0,.5)">
+       <div style="font:700 26px Dancing Script;text-align:center;color:#2a2a2a">Miller</div>
+       <div style="position:relative;width:186px;height:238px;margin:4px auto 0;overflow:hidden"><img data-k="res" src="scenes/dog.jpg" style="width:100%;display:block"><div data-k="gen" style="position:absolute;inset:0;background:rgba(255,255,255,.75);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue)"><span class="spin"></span>Applying style…</div></div></div></div>
+   <div style="position:absolute;left:700px;top:140px;display:flex;flex-direction:column;gap:9px" data-k="chips"></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`;},
+  render(L,t,q){
+   const S=[["Original","none"],["Watercolor","saturate(1.7) contrast(1.15) brightness(1.05) blur(.5px)"],["Pencil sketch","grayscale(1) contrast(2.1) brightness(1.2)"],["Black & white","grayscale(1) contrast(1.15)"]];
+   const AT=[0,1000,2700,4400],i=AT.filter(a=>t>=a).length-1;
+   q("chips").innerHTML=S.map((s,k)=>`<div data-s="${k}" style="font-size:15px;font-weight:${k===i?700:400};color:${k===i?'#fff':'var(--ink)'};background:${k===i?'var(--blue)':'#fff'};border:1px solid ${k===i?'var(--blue)':'var(--line)'};border-radius:10px;padding:9px 14px;width:170px">${s[0]}</div>`).join("");
+   q("res").style.filter=S[i][1];
+   q("gen").style.opacity=i>0&&t<AT[i]+600?1:0;
+   q("arrow").style.strokeDashoffset=-t/40;
+   const at=k=>posOf(L,L.querySelector(`[data-s="${k}"]`));
+   const P=[[0,560,470],[600,...at(1)],[1000,...at(1)],[2300,...at(2)],[2700,...at(2)],[4000,...at(3)],[4400,...at(3)],[5600,...posOf(L,q("up"))],[6600,...posOf(L,q("up"))]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,1000)+clickRing(t,2700)+clickRing(t,4400);
+  }}});
+
+/* 4. Automation: follow one order */
+SCENES.push({key:"automation",title:"Automation: xem một đơn tự chạy",lead:"Phần automation trên trang chủ đang là 3 bước bằng chữ. Đổi thành một đơn hàng chạy qua từng bước, ghi rõ bước nào Teeinblue tự làm, bước nào seller bấm một click.",where:"Trang chủ, Shopify, Etsy",proto:["../motion/app-scenes.html","Prototype Order dashboard (app-scenes)"],
+ before:{img:"scenes/home-automation.jpg",box:[70,150,820,185],box2:[96,418,240,100]},
+ after:{
+  build(L){const ST=[["Order comes in","from Shopify / Etsy","AUTOMATIC"],["Print file made","PNG · PDF · SVG","AUTOMATIC"],["Orders combined","same buyer, same address","AUTOMATIC"],["Sent to print partner","14 API partners","1 CLICK"],["Tracking synced","back to Shopify / Etsy","AUTOMATIC"]];
+   L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:0;right:0;top:26px;text-align:center"><div class="mono" style="color:var(--blue)">AUTOMATION</div><div style="font:800 26px Dosis;margin-top:4px">Sell custom products faster, with Automation</div><div style="font-size:14px;color:var(--muted);margin-top:2px">Follow one order from checkout to tracking.</div></div>
+   <div style="position:absolute;left:90px;right:90px;top:350px;height:4px;background:#d6e1fb;border-radius:2px"><div data-k="fill" style="height:100%;background:var(--blue);border-radius:2px;width:0"></div></div>
+   ${ST.map((s,i)=>`<div style="position:absolute;left:${90+i*195-80}px;top:336px;width:160px;text-align:center"><div style="width:32px;height:32px;border-radius:50%;margin:0 auto;background:#fff;border:3px solid #d6e1fb;display:grid;place-items:center;font:700 14px Dosis" data-k="dot${i}">${i+1}</div><div style="font:700 16px/1.15 Dosis;margin-top:10px">${s[0]}</div><div style="font-size:11.5px;color:var(--muted)">${s[1]}</div><div style="margin-top:6px;display:inline-block;font:500 10px var(--mono);letter-spacing:.05em;border-radius:5px;padding:2px 7px;${s[2]==='1 CLICK'?'background:#f0f2f6;color:#5d6782':'background:#eef2fd;color:#1350DE'}">${s[2]}</div></div>`).join("")}
+   <div class="card" data-k="order" style="left:0;top:132px;width:170px;padding:10px 12px"><div class="mono">ORDER</div><b style="font-size:17px">#2051 · Luna</b><div style="font-size:12.5px;color:var(--muted)">Custom Dog Name Mug</div><div data-k="extra" style="margin-top:6px"></div></div>
+   <div class="card" data-k="order2" style="left:0;top:132px;width:170px;padding:10px 12px"><div class="mono">ORDER</div><b style="font-size:17px">#2052 · Luna</b><div style="font-size:12.5px;color:var(--muted)">same address</div></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`;},
+  render(L,t,q){
+   const X=i=>90+i*195-85;
+   const seg=[0,1300,2500,3800,5000];
+   let x=X(0);for(let i=1;i<5;i++){const a=seg[i]-500,b=seg[i];if(t>=b)x=X(i);else if(t>=a){x=X(i-1)+(X(i)-X(i-1))*ease(prog(t,a,b));break}}
+   q("order").style.transform=`translateX(${x}px)`;
+   q("fill").style.width=clamp((x-X(0))/(X(4)-X(0)),0,1)*100+"%";
+   for(let i=0;i<5;i++){const on=x>=X(i)-2;q("dot"+i).style.background=on?"var(--blue)":"#fff";q("dot"+i).style.color=on?"#fff":"var(--ink)";q("dot"+i).style.borderColor=on?"var(--blue)":"#d6e1fb"}
+   let ex="";
+   if(t>=1300) ex+=`<div style="display:flex;gap:6px;align-items:center;font-size:12px"><svg viewBox="0 0 330 240" style="width:48px;height:34px;border:1px solid var(--line);border-radius:4px;background:#fff">${design("Luna")}</svg><span>print file ✓</span></div>`;
+   if(t>=2500) ex+=`<div style="font-size:12px;margin-top:4px;color:var(--blue);font-weight:700">2 orders → 1 shipment</div>`;
+   if(t>=3800) ex+=`<div style="font-size:12px;margin-top:4px">Sent to Printify ✓</div>`;
+   if(t>=5000) ex+=`<div style="font-size:12px;margin-top:4px;font-family:var(--mono)">Tracking 1Z84…77 ✓</div>`;
+   q("extra").innerHTML=ex;
+   const j=prog(t,1900,2500),o2=q("order2");o2.style.opacity=t<1900?0:t<2600?1:0;
+   o2.style.transform=`translate(${X(2)}px,${-70+70*ease(j)}px) scale(${1-0.1*ease(prog(t,2400,2600))})`;
+   const cv=t>=3300&&t<=4100;q("cur").style.display=cv?"":"none";
+   q("cur").style.transform=`translate(${X(3)+110-30*ease(prog(t,3300,3700))}px,${430-60*ease(prog(t,3300,3700))}px)`;
+  }}});
+
+/* 6. Integrations */
+const P_API=["merchOne","Dreamship","ShineOn","Printify","Gelato","Printful","CustomCat","Shirtee.Cloud","Printway","Marketprint","Printbelle","Myze","Merchize","Posterflow"];
+const P_APP=["Shirtigo","Hoplix","Snapwear","Printmind","Mayzing","Printegy","Popcustoms"];
+const P_CSV=["Teezily","Yoycol","Gooten","Zootop Bear","Myshirts.store","Printeers","Two Fifteen","Hoplix","InterestPrint","Artsadd","TeeAllOver","Prodigi","JetPrint","Luna Socks","Print-On-Demand.App"];
+const P_APPS=["Removal.AI","Cutout.pro","ImagenHub","Klaviyo","Loox","Tepo Product Options","Sale Kit","Smart Menu","Two Owls","CJdropshipping","FoxEcom Themes","Obox Designs"];
+const TAG={api:["1-click fulfill · tracking","#1350DE","#eef2fd"],app:["partner app picks up orders","#13915a","#e9f8f1"],csv:["CSV export","#a26200","#fff4dc"],apps:["app","#5d6782","#f0f2f6"]};
+SCENES.push({key:"integrations",group:"Trang con",title:"Integrations: lọc nhanh và thấy đơn chạy sang nhà in",lead:"Trang có hơn 50 thẻ, mỗi thẻ một đoạn mô tả dài. Đổi thành bộ lọc theo cách kết nối, ô tìm, thẻ gọn; bấm một nhà in là thấy đơn được gửi sang.",where:"Integrations",
+ speed:1,afterLen:13500,
+ before:{
+  build(L){L.innerHTML=`<img data-k="img" src="scenes/integrations-full.jpg" style="position:absolute;left:0;top:0;width:960px"><div style="position:absolute;right:6px;top:8px;bottom:8px;width:6px;border-radius:3px;background:rgba(0,0,0,.08)"><div data-k="thumb" style="width:6px;height:60px;border-radius:3px;background:rgba(19,80,222,.7)"></div></div>`},
+  render(L,t,q){const k=ease(prog(t,600,4500));q("img").style.transform=`translateY(${-3960*k}px)`;q("thumb").style.transform=`translateY(${k*460}px)`}},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:40px;top:22px"><div class="mono" style="color:var(--blue)">PARTNERS</div><div style="font:800 26px Dosis">Connect Teeinblue with your favorite services</div></div>
+   <div class="card" style="left:40px;top:86px;width:880px;height:90px;display:flex;align-items:center;gap:16px;padding:0 20px">
+     <div style="width:210px"><div class="mono">ORDER #2051</div><b>Custom Dog Name Mug</b><div style="font-size:12px;color:var(--muted)">print file ready ✓</div></div>
+     <div style="flex:1;position:relative;height:4px;background:#e3e8f4;border-radius:2px"><div data-k="line" style="height:100%;width:0;background:var(--blue);border-radius:2px"></div><div data-k="dot" style="position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(19,80,222,.15)"></div></div>
+     <div data-k="prov" style="width:250px;border:1.5px dashed #b9c9f4;border-radius:12px;padding:10px 12px;min-height:62px"></div></div>
+   <div data-k="chips" style="position:absolute;left:40px;top:196px;display:flex;gap:6px"></div>
+   <div data-k="search" style="position:absolute;right:40px;top:192px;width:190px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:13.5px"></div>
+   <div data-k="grid" style="position:absolute;left:40px;top:240px;width:880px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  render(L,t,q){
+   const cat=t<1900?"all":t<10800?"api":"csv";
+   const term=t<3700?"":t<10800?typeIn("print",t,3700,4600):"";
+   const CH=[["all","All"],["api","1-click API (14)"],["app","Partner app (7)"],["csv","CSV export (15)"],["apps","Apps & AI"]];
+   q("chips").innerHTML=CH.map(c=>`<span data-c="${c[0]}" style="font-size:13px;font-weight:700;border-radius:999px;padding:6px 11px;border:1px solid ${c[0]===cat?'var(--blue)':'var(--line)'};background:${c[0]===cat?'var(--blue)':'#fff'};color:${c[0]===cat?'#fff':'var(--ink)'}">${c[1]}</span>`).join("");
+   q("search").innerHTML=term?term+(t<4700?'<span class="caret"></span>':""):'<span style="color:#a4adc2">🔍 Search partners</span>';
+   let list=cat==="all"?[...P_API.map(n=>[n,"api"]),...P_APP.map(n=>[n,"app"]),...P_CSV.filter(n=>n!=="Hoplix").map(n=>[n,"csv"])]:cat==="api"?P_API.map(n=>[n,"api"]):P_CSV.map(n=>[n,"csv"]);
+   if(term)list=list.filter(x=>x[0].toLowerCase().includes(term));
+   const more=list.length>25?list.length-24:0;if(more)list=list.slice(0,24);
+   const changed=[1900,3700,4600,10800].filter(a=>t>=a).pop()||0;const fadeK=prog(t,changed,changed+450);
+   const picked=t>=6100&&cat==="api"?"Printful":"";
+   q("grid").innerHTML=list.map((x,i)=>{const tg=TAG[x[1]];const a=clamp(fadeK*1.6-i*0.03,0,1);const on=x[0]===picked;
+     return `<div data-n="${x[0]}" style="background:#fff;border:1.5px solid ${on?'var(--blue)':'var(--line)'};box-shadow:${on?'0 0 0 4px rgba(19,80,222,.15)':'none'};border-radius:10px;padding:7px 10px;opacity:${a};transform:translateY(${(1-a)*8}px)"><b style="font-size:14px">${x[0]}</b><div style="font-size:10.5px;font-weight:700;color:${tg[1]};background:${tg[2]};display:table;border-radius:5px;padding:1px 6px;margin-top:3px">${tg[0]}</div></div>`}).join("")+(more?`<div style="border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px">+${more} more</div>`:"");
+   // order flow
+   const fl=prog(t,6500,7900);q("line").style.width=fl*100+"%";q("dot").style.left=`calc(${fl*100}% - 8px)`;q("dot").style.opacity=t>=6100?1:.25;
+   q("prov").innerHTML=t<6100?'<span style="color:var(--muted);font-size:13px">Choose a print partner</span>':`<b>Printful</b> <span style="font-size:10.5px;font-weight:700;color:#1350DE;background:#eef2fd;border-radius:5px;padding:1px 6px">API</span><div style="font-size:12.5px;margin-top:4px">${t>=8000?'<span class="tick"></span> Sent to Printful':'<span class="spin"></span> Sending…'}</div><div style="font-size:12.5px;margin-top:3px;opacity:${prog(t,9000,9300)}"><span class="tick"></span> Tracking synced to Shopify</div>`;
+   q("prov").style.borderStyle=t>=6100?"solid":"dashed";
+   const pz=(sel,fb)=>{const e=L.querySelector(sel);return e?posOf(L,e):fb};const CA=pz('[data-c="api"]',[150,210]),SE=pz('[data-k="search"]',[780,206]),PF=pz('[data-n="Printful"]',[330,290]),CC=pz('[data-c="csv"]',[480,210]);
+   const P=[[0,700,420],[1000,700,420],[1800,...CA],[1900,...CA],[3000,...CA],[3600,...SE],[4700,...SE],[5200,...SE],[6000,...PF],[6100,...PF],[9800,...PF],[10600,...CC],[10800,...CC],[13500,600,330]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,1900)+clickRing(t,3600)+clickRing(t,6100)+clickRing(t,10800);
+  }}});
+
+/* 7. Features: automation while setting up */
+SCENES.push({key:"features-automation",title:"Features: bấm từng kiểu là gõ thử, thêm nhóm automation",lead:"14 kiểu cá nhân hoá trên trang đang là video, xem được nhưng không tự thử được. Đổi thành hành lang gallery walk: bấm kiểu nào là mở demo gõ thử trên sản phẩm thật. Bên dưới thêm nhóm automation khi setup.",where:"Features",proto:["../motion/features-walk.html","Mở bản đầy đủ (features-walk)"],full:"../motion/features-walk.html",fullBefore:"scenes/features-types.jpg",fullHeight:880,stageToo:"+ Automation khi setup",
+ speed:1,afterLen:13000,
+ before:{img:"scenes/features-fulfill.jpg",box:[80,188,800,400]},
+ after:{
+  build(L){const C=(i,x,y,ti,sub,body)=>`<div class="card" data-k="c${i}" style="left:${x}px;top:${y}px;width:420px;height:196px;padding:14px 16px;overflow:hidden"><div style="display:flex;align-items:baseline;gap:8px"><b style="font:700 18px Dosis">${ti}</b><span class="mono">${sub}</span></div><div style="position:relative;margin-top:10px;height:130px">${body}</div></div>`;
+   L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:50px;top:22px"><div class="mono" style="color:var(--blue)">FEATURES · AUTOMATION</div><div style="font:800 26px Dosis">Automate the setup, not just the orders</div></div>
+   ${C(0,50,96,"Auto-populate values","FILLS ITSELF",`<div style="position:absolute;left:0;top:0;width:180px"><div style="font-size:12px;font-weight:700">Street map · location</div><div data-k="loc" style="border:1.5px solid var(--blue);border-radius:8px;padding:7px 9px;font-size:13.5px;margin-top:4px;background:#fff;min-height:34px"></div></div><div style="position:absolute;left:206px;top:0;width:180px;height:126px;border:1px solid var(--line);border-radius:8px;background:#fbf9f4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><svg width="120" height="48" viewBox="0 0 120 48"><path d="M5 40L30 10 55 30 80 6 115 38" fill="none" stroke="#c7cfe0" stroke-width="2"/><path d="M0 24H120M60 0V48" stroke="#e3e8f4"/></svg><b data-k="city" style="font:800 20px Dosis;letter-spacing:.12em;min-height:24px"></b><span data-k="coord" class="mono" style="min-height:14px"></span></div>`)}
+   ${C(1,490,96,"Bulk edit layers","ONE CHANGE, ALL LAYERS",`<div data-k="layers" style="display:flex;flex-direction:column;gap:6px;width:230px"></div><div data-k="bulk" style="position:absolute;right:0;top:0;width:140px;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;background:#fff"></div>`)}
+   ${C(2,50,308,"Design Testing","TEST PRINT FILE",`<div data-k="dtbtn" style="display:inline-block;font-weight:700;font-size:13px;color:#fff;background:var(--blue);border-radius:8px;padding:8px 12px">Generate test design</div><div data-k="dtres" style="position:absolute;left:0;top:46px;display:flex;gap:12px;align-items:center"></div>`)}
+   ${C(3,490,308,"Bulk Order","CUSTOMIZE ONCE, MANY SIZES",`<div style="display:flex;gap:12px"><div style="width:92px;height:92px;border-radius:8px;background:#f1f4fa;display:grid;place-items:center;font:800 14px/1.1 Dosis;text-align:center;color:var(--blue)">TEAM<br>SMITH<br><span style="font-size:22px">26</span></div><div style="flex:1"><div data-k="sizes" style="display:flex;gap:6px"></div><div data-k="bo" style="margin-top:12px;font-size:13px"></div></div></div>`)}`},
+  render(L,t,q){
+   for(let i=0;i<4;i++){const on=t>=i*3000&&t<i*3000+3000||(i===3&&t>=12000);const c=q("c"+i);c.style.opacity=on?1:t<i*3000?0.6:0.85;c.style.boxShadow=on?"0 0 0 1.5px #1350DE,0 16px 36px -22px rgba(19,80,222,.45)":"";c.style.transform="none"}
+   // A
+   const ta=t;const loc=typeIn("Berlin, Germany",ta,300,1300);q("loc").innerHTML=loc+(ta<1400&&ta>=300?'<span class="caret"></span>':"");
+   q("city").textContent=ta>=1500?"BERLIN":"";q("coord").textContent=ta>=1800?"52.5200° N, 13.4050° E":"";
+   q("city").style.opacity=prog(ta,1500,1800);q("coord").style.opacity=prog(ta,1800,2100);
+   // B
+   const tb=t-3000;const F=tb>=1500?"Dancing Script":"Lato";const sel=n=>tb>=200+n*250;
+   q("layers").innerHTML=[0,1,2].map(n=>`<div style="display:flex;align-items:center;gap:8px;border:1px solid ${sel(n)?'#c5d4fa':'var(--line)'};background:${sel(n)?'#f3f6fe':'#fff'};border-radius:8px;padding:6px 8px"><span style="width:14px;height:14px;border-radius:4px;border:1.5px solid var(--blue);background:${sel(n)?'var(--blue)':'#fff'}"></span><span style="font-family:'${F}';font-size:${F==="Lato"?14:19}px;font-weight:700">${["Grandma","Grandpa","Lily"][n]}</span></div>`).join("");
+   q("bulk").innerHTML=`<div class="mono">BULK EDIT · 3 LAYERS</div><div style="margin-top:6px">Font</div><div style="border:1px solid ${tb>=1100?'var(--blue)':'var(--line)'};border-radius:6px;padding:4px 6px;margin-top:3px;font-family:'${F}';font-weight:700">${F}</div>`;
+   q("bulk").style.opacity=prog(tb,900,1100);
+   // C
+   const tc=t-6000;q("dtbtn").style.background=tc>=500&&tc<700?"var(--deep)":"var(--blue)";
+   q("dtres").innerHTML=tc<700?"":tc<1500?'<span class="spin"></span><span style="font-size:13px">Rendering high-res test design…</span>':`<svg viewBox="0 0 330 240" style="width:120px;height:80px;border:1px solid var(--line);border-radius:6px;background:#fff">${design("Milo")}</svg><div style="font-size:13px"><span class="tick"></span> Test design ready<div style="margin-top:6px;font-size:12px;font-weight:700;color:#13915a;background:#e9f8f1;border-radius:6px;padding:2px 8px;display:inline-block">No free order used</div></div>`;
+   // D
+   const td=t-9000;const S=["S","M","L","XL"];
+   q("sizes").innerHTML=S.map((s,i)=>{const n=td>=300+i*300?1:0;return `<div style="text-align:center"><div style="font-size:12px;font-weight:700">${s}</div><div style="border:1.5px solid ${n?'var(--blue)':'var(--line)'};border-radius:7px;width:44px;padding:4px 0;font-weight:700;color:${n?'var(--blue)':'var(--muted)'}">${n}</div></div>`}).join("");
+   q("bo").innerHTML=td<1700?'<span style="display:inline-block;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:7px 12px;opacity:.5">Add to cart</span>':td<2000?'<span style="display:inline-block;font-weight:700;color:#fff;background:var(--deep);border-radius:8px;padding:7px 12px">Add 4 to cart</span>':'<span class="tick"></span> <b>4 items in cart</b> · same design, 4 sizes';
+  }}});
+
+/* 8. Pricing: one page, three platforms */
+const feeShopify=n=>{let f=0;if(n>100)f+=Math.min(n,1000)-100>0?(Math.min(n,1000)-100)*0.4:0;if(n>1000)f+=(Math.min(n,10000)-1000)*0.2;if(n>10000)f+=(n-10000)*0.1;return f};
+const PLANS={
+ shopify:{name:"Shopify",price:"$49",per:"/mo",b:["Free 100 order items every month","$0.40 → $0.10 per item as you grow","Unlimited Shopify stores","14-day free trial"],total:n=>49+feeShopify(n),unit:"order items"},
+ etsy:{name:"Etsy",price:"$49",per:"/mo",b:["First 20 orders free every month","$0.10 per order after that","Unlimited Etsy stores","14-day free trial"],total:n=>49+Math.max(0,n-20)*0.1,unit:"orders"},
+ boundless:{name:"Boundless",price:"$297",per:"/mo, billed yearly",b:["$396/mo billed monthly","No transaction fees","Up to 5 domains","1-1 onboarding · 14-day free trial"],total:n=>297,unit:"orders"}};
+SCENES.push({key:"pricing",title:"Pricing: Shopify, Etsy, Boundless trên một trang",lead:"Trang Pricing chỉ có giá Shopify. Thêm tab Shopify / Etsy / Boundless, máy tính phí đổi theo tab.",where:"Pricing",
+ speed:1,afterLen:12000,
+ before:{img:"scenes/pricing-top.jpg",box:[120,130,300,120]},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:0;right:0;top:22px;text-align:center"><div class="mono" style="color:var(--blue)">PRICING</div><div style="font:800 28px Dosis">One plan per platform. Pick yours.</div></div>
+   <div data-k="tabs" style="position:absolute;left:50%;top:96px;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px"></div>
+   <div class="card" style="left:90px;top:156px;width:380px;height:320px;padding:22px 24px"><div class="mono" data-k="pname"></div><div style="display:flex;align-items:baseline;gap:6px;margin:6px 0 14px"><b data-k="price" style="font:800 48px Dosis;color:var(--ink)"></b><span data-k="per" style="color:var(--muted)"></span></div><div data-k="bul" style="display:flex;flex-direction:column;gap:9px;font-size:15px"></div></div>
+   <div class="card" style="left:500px;top:156px;width:370px;height:320px;padding:22px 24px;background:#0f1a36;color:#fff"><div class="mono" style="color:#9fb4ff">ESTIMATE YOUR COST</div><div style="margin-top:14px;font-size:14px;color:#c8d3f5" data-k="unit"></div><div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="flex:1;height:6px;border-radius:3px;background:#2a3760;position:relative"><div data-k="fill" style="height:100%;border-radius:3px;background:var(--light)"></div><div data-k="knob" style="position:absolute;top:-7px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)"></div></div><b data-k="n" style="width:64px;text-align:right;font-size:18px"></b></div>
+   <div style="margin-top:26px;font-size:14px;color:#c8d3f5">Total per month</div><b data-k="tot" style="font:800 46px Dosis;color:var(--yellow)"></b><div data-k="note" style="font-size:13px;color:#c8d3f5"></div></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  render(L,t,q){
+   const tab=t<3600?"shopify":t<6900?"etsy":"boundless";const pl=PLANS[tab];
+   q("tabs").innerHTML=["shopify","etsy","boundless"].map(k=>`<span style="font-weight:700;font-size:15px;padding:8px 22px;border-radius:9px;background:${k===tab?'var(--blue)':'transparent'};color:${k===tab?'#fff':'var(--ink)'}">${PLANS[k].name}</span>`).join("");
+   const swap=[0,3600,6900].filter(a=>t>=a).pop();const sk=prog(t,swap,swap+350);
+   q("pname").textContent=`TEEINBLUE FOR ${pl.name.toUpperCase()}`;q("price").textContent=pl.price;q("per").textContent=pl.per;
+   q("bul").innerHTML=pl.b.map((x,i)=>`<div style="display:flex;gap:9px;opacity:${clamp(sk*1.5-i*0.15,0,1)}"><span class="tick"></span>${x}</div>`).join("");
+   const n=t<800?100:t<8000?Math.round(100+400*ease(prog(t,800,2200))):Math.round(500+1500*ease(prog(t,8000,9400)));
+   const mx=2000;q("fill").style.width=n/mx*100+"%";q("knob").style.left=`calc(${n/mx*100}% - 10px)`;q("n").textContent=n.toLocaleString("en-US");
+   q("unit").textContent=`${pl.unit[0].toUpperCase()+pl.unit.slice(1)} per month`;
+   const prevTab=t<3600?null:t<6900?"shopify":"etsy";const cur=pl.total(n);const prev=prevTab?PLANS[prevTab].total(n):cur;const v=prev+(cur-prev)*ease(prog(t,swap,swap+700));
+   q("tot").textContent="$"+(Math.round(v*100)/100).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:2});
+   q("note").textContent=tab==="boundless"?"No transaction fees, whatever your volume":tab==="etsy"?"$49 + $0.10 per order after the first 20":"$49 + tiered fee per order item after the first 100";
+   const P=[[0,660,420],[2600,660,420],[3300,480,112],[3600,480,112],[6400,580,112],[6900,580,112],[7600,690,262],[8000,690,262],[9400,830,262],[12000,830,262]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,3600)+clickRing(t,6900);
+  }}});
+
+/* ---------- interface: phone frame (viewport 234x398 = 390x664 css at 0.6) ---------- */
+const PH={x:250,y:14,top:44};
+const phone=(inner,url="teeinblue.com/pages/shopify")=>`<div style="position:absolute;left:${PH.x}px;top:${PH.y}px;width:254px;height:512px;border-radius:38px;background:#16203a;box-shadow:0 24px 50px -24px rgba(22,32,58,.6);padding:10px">
+ <div style="position:relative;width:234px;height:492px;border-radius:29px;overflow:hidden;background:#fff">
+  <div style="height:${PH.top}px;background:#f3f5fa;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box"><span style="font:500 10px var(--mono);color:var(--muted);background:#e6eaf3;border-radius:7px;padding:3px 12px">${url}</span></div>
+  <div data-k="vp" style="position:relative;height:398px;overflow:hidden">${inner}</div>
+  <div style="height:50px;background:#f3f5fa;border-top:1px solid var(--line)"></div>
+ </div></div>`;
+const note=(k,x,y,txt,side="left")=>`<div data-k="${k}" style="position:absolute;left:${x}px;top:${y}px;display:flex;align-items:center;gap:0;opacity:0"><span style="width:70px;height:2px;background:var(--blue)"></span><span style="width:9px;height:9px;border-radius:50%;background:var(--blue);margin-left:-2px"></span><span style="margin-left:12px;font:700 19px/1.2 Dosis;color:var(--ink);max-width:300px">${txt}</span></div>`;
+const finger=`<span style="display:block;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(22,32,58,.28);border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.25)"></span>`;
+
+/* 8. Shopify page on a phone: install bar always on screen, the demo in the first screen */
+SCENES.push({key:"mobile",group:"Giao diện",title:"Trang Shopify trên điện thoại: nút cài luôn thấy, gõ thử ngay màn đầu",lead:"Trên điện thoại, nút Install App on Shopify nằm ngay dưới màn hình đầu, lướt xuống là không còn thấy. Thêm thanh cài dính ở đáy màn hình (có điểm 4.9★), và đặt widget gõ thử gọn vừa màn hình đầu.",where:"Shopify, Etsy, Boundless (bản điện thoại và tablet)",
+ speed:1,afterLen:10600,
+ before:{
+  build(L){L.innerHTML=`<div style="position:absolute;inset:0;background:#f3f5fa"></div>${phone(`<img data-k="pg" src="scenes/shopify-mobile.jpg" style="position:absolute;left:0;top:0;width:234px;display:block">`)}
+   <div data-k="ghost" style="position:absolute;left:${PH.x+10+50}px;top:${PH.y+10+PH.top+395}px;width:134px;height:34px;opacity:0;background:url(scenes/shopify-mobile.jpg) -50px -394px/234px auto;border-radius:10px"></div>
+   <div class="hl" data-k="box" style="left:${PH.x+10+50}px;top:${PH.y+10+PH.top+395}px;width:134px;height:34px;opacity:0"></div>
+   ${note("n1",560,PH.y+10+PH.top+398,"Install App on Shopify: under the first screen")}
+   ${note("n2",560,250,"Scroll on: no install button in view")}`},
+  render(L,t,q){const s=-1150*ease(prog(t,2300,4300));q("pg").style.transform=`translateY(${s}px)`;
+   const a=prog(t,600,1000)*(1-prog(t,2000,2300));const b=q("box");b.style.opacity=a;b.style.boxShadow=`0 0 0 5px rgba(19,80,222,${.14*a})`;q("ghost").style.opacity=.55*a;
+   q("n1").style.opacity=a;q("n2").style.opacity=prog(t,2900,3300)}},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>${phone(`
+   <div data-k="pg" style="position:absolute;left:0;top:0;width:234px">
+    <div style="padding:9px 12px 0;display:flex;justify-content:space-between;align-items:center"><img src="scenes/tib-logo.png" style="height:15px"><span style="font-size:15px;color:var(--ink)">☰</span></div>
+    <div style="padding:8px 14px 0;text-align:center"><div style="font:700 8px Lato;color:var(--blue);letter-spacing:.07em">THE #1 SHOPIFY PRODUCT PERSONALIZER</div><div style="font:800 16px/1.1 Dosis;margin-top:3px">Sell personalized Print-On-Demand products with ease</div></div>
+    <div data-k="wg" style="margin:9px 10px 0;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:7px">
+     <div style="position:relative;height:138px;border-radius:9px;overflow:hidden;background:#fff"><div style="position:absolute;left:3px;top:-32px;width:206px;height:206px"><img src="scenes/mug-blank.jpg" style="width:100%;display:block"><svg viewBox="0 0 900 900" style="position:absolute;inset:0;mix-blend-mode:multiply" data-k="svg"></svg></div></div>
+     <div style="display:flex;gap:6px;margin-top:7px;align-items:center"><div data-k="field" style="flex:1;border:1.5px solid var(--blue);border-radius:8px;padding:5px 8px;font-size:12px;background:#fff;min-height:28px;box-sizing:border-box"></div><div data-k="cols" style="display:flex;gap:5px"></div></div>
+    </div>
+    <div style="height:58px"></div>
+    <div style="height:1000px;overflow:hidden"><img src="scenes/shopify-mobile.jpg" style="width:234px;display:block;margin-top:-770px"></div>
+   </div>
+   <div data-k="bar" style="position:absolute;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 16px -8px rgba(22,32,58,.35);padding:7px 10px;display:flex;align-items:center;gap:8px">
+    <div style="font-size:9.5px;line-height:1.25;color:var(--muted)"><b style="color:var(--ink);font-size:11px">4.9 <span style="color:#f5b301">★</span></b><br>402 reviews</div>
+    <div data-k="ins" style="flex:1;text-align:center;background:var(--ink);color:#fff;font-weight:700;font-size:11.5px;border-radius:8px;padding:8px 4px">Install App on Shopify</div></div>`)}
+   ${note("n1",560,150,"Try the product in the first screen")}
+   ${note("n2",560,PH.y+10+PH.top+378,"Install bar stays on screen")}
+   <div class="cursor" data-k="cur" style="width:0;height:0"></div>`},
+  render(L,t,q){
+   const name=t<900?"":typeIn("Luna",t,900,1700);
+   const COLS=["#1350DE","#16203a","#c2372b"],ci=t<2500?0:2;
+   q("field").innerHTML=(name||'<span style="color:#a4adc2">Your dog\'s name</span>')+(t<1900&&t>700?'<span class="caret"></span>':"");
+   q("cols").innerHTML=COLS.map((c,i)=>`<span data-c="${i}" style="width:15px;height:15px;border-radius:50%;background:${c};box-shadow:${i===ci?'0 0 0 2px #fff,0 0 0 3.5px '+c:'none'}"></span>`).join("");
+   q("svg").innerHTML=mugSvg(name||"Milo","Dancing Script",COLS[ci],name?1:0.35);
+   const s=-640*ease(prog(t,3600,6400));q("pg").style.transform=`translateY(${s}px)`;
+   const press=t>=7400&&t<7800;q("ins").style.background=press?"var(--blue)":"var(--ink)";q("bar").style.transform=`scale(${press?0.98:1})`;
+   q("n1").style.opacity=prog(t,300,700)*(1-prog(t,3600,3900));q("n2").style.opacity=prog(t,4200,4600);
+   const at=sel=>posOf(L,L.querySelector(sel));
+   const F=at('[data-k="field"]'),C=at('[data-c="2"]'),I=at('[data-k="ins"]');
+   const P=[[0,F[0]+40,F[1]+70],[500,F[0],F[1]],[700,F[0],F[1]],[2100,F[0],F[1]],[2400,...C],[2600,...C],[3300,PH.x+130,430],[3600,PH.x+130,430],[6400,PH.x+130,160],[6900,I[0]+20,I[1]+60],[7300,...I],[10600,...I]];
+   const [x,y]=curAt(P,t);const c=q("cur");c.style.transform=`translate(${x}px,${y}px)`;
+   const tap=at=>t>=at&&t<at+350;const vis=t<2700||(t>=3300&&t<6500)||t>=6900;
+   c.style.opacity=vis?1:0;c.innerHTML=finger+clickRing(t,700)+clickRing(t,2500)+clickRing(t,7400);
+   c.firstChild.style.transform=`scale(${tap(700)||tap(2500)||tap(7400)?0.8:1})`;
+  }}});
+
+/* 9. A short comparison right above the install button (Shopify) and under the plan (Pricing) */
+const CMP=[["Work with Teeinblue through AI (MCP)","yes","no"],["Time to first launch","10 minutes","2+ hours"],["Reuse personalization options","yes","no"],["Bulk campaign creator","yes","no"],["Multiple uploads for Gen AI effects","yes","no"]];
+const cell=v=>v==="yes"?'<span class="tick"></span>':v==="no"?'<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#eef0f5;color:#a4adc2;font:700 12px/16px Lato;text-align:center">–</span>':v;
+SCENES.push({key:"compare",title:"So sánh ngắn ngay trên trang Shopify và Pricing",lead:"Lý do chọn Teeinblue đang nằm riêng ở trang Compare (trong menu Resources). Trang Shopify và Pricing kết thúc bằng nút cài, không có so sánh. Thêm khối 5 dòng lấy từ trang Compare ngay trên nút cài, kèm 4.9★ trên Shopify App Store và link sang trang Compare đầy đủ.",where:"Shopify, Pricing",
+ speed:1,afterLen:9800,
+ before:{img:"scenes/shopify-bottom.jpg",box:[170,318,620,180]},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>${browser("teeinblue.com/pages/shopify")}
+   <div data-k="pgw" style="position:absolute;left:36px;top:56px;width:888px;height:462px">
+    <div style="position:absolute;left:0;right:0;top:14px;text-align:center"><div data-k="eye" class="mono" style="color:var(--blue)"></div><div style="font:800 25px Dosis;margin-top:3px">Teeinblue vs other product personalizers</div></div>
+    <div style="position:absolute;left:124px;width:640px;top:84px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden">
+     <div style="display:grid;grid-template-columns:1fr 130px 190px;background:var(--soft);font-weight:700;font-size:13px;padding:9px 18px"><span></span><span style="color:var(--blue);text-align:center">Teeinblue</span><span style="color:var(--muted);text-align:center">Other product personalizers</span></div>
+     ${CMP.map((r,i)=>`<div data-k="r${i}" style="display:grid;grid-template-columns:1fr 130px 190px;align-items:center;padding:0 18px;height:39px;border-top:1px solid var(--line);font-size:14.5px"><span>${r[0]}</span><span style="text-align:center;font-weight:700;color:var(--blue)">${cell(r[1])}</span><span style="text-align:center;color:var(--muted)">${cell(r[2])}</span></div>`).join("")}
+    </div>
+    <div style="position:absolute;left:124px;width:640px;top:346px;height:92px;border-radius:14px;background:#0f1a36;color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px;box-sizing:border-box">
+     <div style="font-size:13px;color:#c8d3f5;line-height:1.35"><b style="font:800 22px Dosis;color:#fff">4.9</b> <span style="color:#f5b301;letter-spacing:1px">★★★★★</span><br>402 reviews on the Shopify App Store</div>
+     <div style="flex:1"></div>
+     <a data-k="more" style="color:#9fb4ff;font-size:13.5px;font-weight:700">See the full comparison →</a>
+     <div data-k="cta" style="background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:10px;padding:11px 16px"></div>
+    </div>
+   </div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  render(L,t,q){
+   const pr=t>=5600;const t0=pr?5600:0;
+   q("url").textContent=pr?"teeinblue.com/pages/pricing":"teeinblue.com/pages/shopify";
+   q("eye").textContent=pr?"PRICING · UNDER THE PLAN":"SHOPIFY PAGE · RIGHT ABOVE INSTALL";
+   q("cta").textContent=pr?"Get Started":"Install App on Shopify";
+   q("pgw").style.opacity=pr?prog(t,5600,5900):1;
+   for(let i=0;i<5;i++){const a=prog(t,t0+300+i*320,t0+600+i*320);const r=q("r"+i);r.style.opacity=a;r.style.transform=`translateX(${(1-ease(a))*-14}px)`}
+   const hov=t>=2700&&t<3700;q("more").style.textDecoration=hov?"underline":"none";
+   q("cta").style.boxShadow=t>=4300&&t<4700?"0 0 0 3px #45ACFE":"none";
+   const at=sel=>posOf(L,L.querySelector(sel));const M=at('[data-k="more"]'),C=at('[data-k="cta"]');
+   const P=[[0,700,250],[2200,700,250],[2700,...M],[3500,...M],[4000,...C],[4900,...C],[5500,760,250],[9800,760,250]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,4300);
+  }}});
+
+/* ================= ENGINE ================= */
+const durOf=sc=>A0+(sc.afterLen||6600)*(sc.speed||1.5)+(sc.hold??1400);
+function makeStage(sc){
+  const st=h("div","stage");st.dur=durOf(sc);const DUR=st.dur,SP=sc.speed||1.5;
+  const bl=h("div","layer"),al=h("div","layer");
+  const q=(L)=>k=>L.querySelector(`[data-k="${k}"]`);
+  if(sc.before.build){sc.before.build(bl)}else if(sc.before.custom){sc.after.build(bl)}else{
+    const img=h("img","bimg");img.src=sc.before.img;bl.appendChild(img);
+    [sc.before.box,sc.before.box2].filter(Boolean).forEach(b=>{const e=h("div","hl");Object.assign(e.style,{left:b[0]+"px",top:b[1]+"px",width:b[2]+"px",height:b[3]+"px"});bl.appendChild(e)});
+  }
+  sc.after.build(al);
+  const wipe=h("div","wipe"),ph=h("div","phase"),fd=h("div","endfade");
+  st.append(bl,al,wipe,ph,fd);
+  const qb=q(bl),qa=q(al);
+  st.render=t=>{
+    t=((t%DUR)+DUR)%DUR;
+    const before=t<W1;
+    bl.style.display=before?"":"none";al.style.display=before?"none":"";
+    if(before){
+      if(sc.before.render){sc.before.render(bl,t,qb)}else if(sc.before.custom){sc.after.before_render(bl,t*0.75,qb)}else{
+        const b=sc.before.box,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,z=1+0.035*ease(prog(t,400,B0));
+        const img=bl.querySelector(".bimg");img.style.transformOrigin=`${cx}px ${cy}px`;img.style.transform=`scale(${z})`;
+        bl.querySelectorAll(".hl").forEach(e=>{const a=prog(t,700,1100);e.style.opacity=a;
+          e.style.transformOrigin=`${cx-parseFloat(e.style.left)}px ${cy-parseFloat(e.style.top)}px`;e.style.transform=`scale(${z})`;
+          e.style.boxShadow=`0 0 0 5px rgba(19,80,222,${0.14*prog(t,900,1400)}),0 0 0 2000px rgba(255,255,255,${0.5*prog(t,900,1400)})`});
+      }
+    } else sc.after.render(al,Math.max(0,t-A0)/SP,qa);
+    const w1=prog(t,B0,W1),w2=prog(t,W1,A0);
+    wipe.style.display=t>=B0&&t<A0?"":"none";
+    wipe.style.left=(t<W1?(-100+100*ease(w1)):(100*ease(w2)))+"%";
+    ph.textContent=before?"BÂY GIỜ":"SAU KHI ĐỔI";ph.style.background=before?"#2a3350":"var(--blue)";ph.style.opacity=before?1:1-prog(t,A0+2600,A0+3100);
+    fd.style.opacity=Math.max(1-prog(t,0,250),prog(t,DUR-350,DUR));
+  };
+  return st;
+}
+
+
+const PEAK={demo:4900,"ai-shopper":2000,automation:5900,integrations:9450,"features-automation":11700,pricing:6000,mobile:3200,compare:4900};
+const PAGES=[["Shopify","current/shopify.jpg","53.800",[2,3,4,8,9]],["Trang chủ","current/home.jpg","11.300",[1,3,4]],["Etsy","current/etsy.jpg","2.500",[4,8]],["Pricing","current/pricing.jpg","2.300",[7,9]],["Features","current/features.jpg","2.200",[6]],["Integrations","current/integrations.jpg","1.000",[5]],["Boundless","current/boundless.jpg","800",[2,3,8]]];
+const SHORT={hero:"Hero AI",demo:"Demo gõ thử","ai-shopper":"AI cho người mua",automation:"Automation",integrations:"Integrations","features-automation":"Features",pricing:"Pricing 3 tab",mobile:"Nút cài trên điện thoại",compare:"So sánh ngắn"};
+const capture=/capture=1/.test(location.search);
+if(capture){
+  document.body.classList.add("capture");
+  const n=+(new URLSearchParams(location.search).get("scene")||1);
+  const st=makeStage(SCENES[n-1]);document.getElementById("cap").appendChild(st);
+  window.__seek=t=>st.render(t);window.__dur=st.dur;window.__A0=A0;st.render(0);
+} else {
+  const main=document.getElementById("scenes"),toc=document.getElementById("toc");
+  const live=[],minis=[];
+  document.getElementById("bypage").innerHTML=PAGES.map(([nm,img,v,ns])=>`<a class="pg" href="#s${ns[0]}"><img src="${img}" alt="${nm}" loading="lazy"><div class="in"><b>${nm}</b><div class="ch">${ns.map(n=>`<span onclick="event.preventDefault();location.hash='s${n}'">${n} · ${SHORT[SCENES[n-1].key]}</span>`).join("")}</div></div></a>`).join("");
+  const pairOf=sc=>{const d=h("div","pair");const mk=(lab,cls,t)=>{const c=h("div");c.innerHTML=`<span class="pill ${cls} lab">${lab}</span>`;const m=h("div","mini"+(cls==="aft"?" aft":""));const st=makeStage(sc);m.appendChild(st);c.appendChild(m);d.appendChild(c);minis.push({st,m,t});};
+    mk("BÂY GIỜ","now",sc.before.build?1500:1600);mk("SAU KHI ĐỔI","aft",A0+(PEAK[sc.key]||sc.afterLen*0.9)*(sc.speed||1.5));return d};
+  SCENES.forEach((sc,i)=>{
+    const n=i+1;
+    toc.insertAdjacentHTML("beforeend",`<a href="#s${n}">${n} · ${SHORT[sc.key]}</a>`);
+    const sec=h("section","scene");sec.id="s"+n;
+    if(sc.group)main.insertAdjacentHTML("beforeend",`<div class="grp" id="grp-${n}">${sc.group}</div>`);
+    sec.innerHTML=`<div class="sh"><div class="num">${n}</div><div><h2>${sc.title}</h2><p>${sc.lead}</p></div></div>`;
+    if(sc.full){
+      const fixed=sc.fullHeight?`style="height:${sc.fullHeight}px" scrolling="yes"`:'scrolling="no"';
+      sec.insertAdjacentHTML("beforeend",`<div class="full-now"><span class="pill now">BÂY GIỜ</span><img src="${sc.fullBefore||sc.before.img}" alt="Trang hiện tại"><span class="arr">→</span><span class="pill aft">SAU KHI ĐỔI</span></div><iframe class="full-frame${sc.fullHeight?' fixed':''}" src="${sc.full}" ${fixed} title="${sc.title}"></iframe>`);
+      const gifs=sc.stageToo?`<a class="dl" href="gif/${n}-features-try-it.gif" download>⬇ GIF demo</a><a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF automation</a>`:`<a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF</a>`;
+      if(!sc.stageToo){sec.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${gifs}</div>`);main.appendChild(sec);return;}
+      sec.insertAdjacentHTML("beforeend",`<h3 class="also">${sc.stageToo}</h3>`);
+      sc._gifs=gifs;
+    }
+    sec.appendChild(pairOf(sc));sec.insertAdjacentHTML("beforeend",`<div class="anim">▶ CẢNH ĐỘNG</div>`);
+    const fr=h("div","frame"),bar=h("div","bar","<i></i>");
+    const st=makeStage(sc);fr.appendChild(st);sec.appendChild(fr);sec.appendChild(bar);
+    sec.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${sc._gifs||`<a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF</a>`}</div>`);
+    main.appendChild(sec);
+    const L={st,fr,bar:bar.firstChild,t0:performance.now(),vis:false,pausedAt:0};
+    fr.onclick=()=>{L.t0=performance.now()};
+    live.push(L);
+  });
+  addEventListener("message",e=>{if(e.data&&e.data.aiHeroHeight){document.querySelectorAll(".full-frame").forEach(f=>{if(f.contentWindow===e.source)f.style.height=e.data.aiHeroHeight+"px"})}});
+  const fit=()=>{live.forEach(L=>{L.st.style.transform=`scale(${L.fr.clientWidth/960})`});minis.forEach(M=>{M.st.style.transform=`scale(${M.m.clientWidth/960})`})};
+  minis.forEach(M=>M.st.render(M.t));
+  addEventListener("load",()=>{fit();setTimeout(()=>minis.forEach(M=>M.st.render(M.t)),300)});
+  addEventListener("resize",fit);fit();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const L=live.find(l=>l.fr===e.target);
+    if(e.isIntersecting&&!L.vis){L.vis=true;L.t0=performance.now()-L.pausedAt}
+    else if(!e.isIntersecting&&L.vis){L.vis=false;L.pausedAt=(performance.now()-L.t0)%L.st.dur}}),{threshold:.35});
+  live.forEach(L=>{io.observe(L.fr);L.st.render(0)});
+  (function loop(){live.forEach(L=>{if(L.vis){const t=(performance.now()-L.t0)%L.st.dur;L.st.render(t);L.bar.style.width=t/L.st.dur*100+"%"}});requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>

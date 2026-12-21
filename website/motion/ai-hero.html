@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teeinblue AI hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<!--
+  Hero prototype: Teeinblue AI (MCP) builds a product from a chat.
+  Every action in the script is a tool the KB article "AI Connection (MCP)" lists
+  (create artwork with text + clipart layers, create campaign, attach product + mockup,
+  render mockup preview, generate test print file). Publishing to Shopify/Etsy is NOT
+  claimed (KB unclear). Print file per order = auto-generated (features-full.md).
+  ?capture=1 shows the stage only at 1280x800; window.__seek(ms) renders a frame (capture_ai_hero.py).
+-->
+<style>
+:root{
+  --blue:#1350DE; --deep:#0D25BF; --light:#45ACFE; --yellow:#FFDF8F;
+  --ink:#16203a; --muted:#5d6782; --line:#e3e8f4; --soft:#f5f7fd; --bg:#ffffff;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* ---------- page ---------- */
+.nav{max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:28px}
+.nav img{height:30px}
+.nav .links{display:flex;gap:24px;font-size:15px;color:var(--muted);margin-left:12px}
+.nav .links b{color:var(--blue);font-weight:700;position:relative}
+.nav .links b::after{content:"NEW";font:500 9px var(--mono);background:var(--yellow);color:var(--ink);padding:1px 4px;border-radius:4px;position:absolute;top:-10px;right:-22px}
+.nav .cta{margin-left:auto;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 18px;border-radius:10px}
+.hero{position:relative;overflow:hidden;padding:44px 16px 72px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#dfe6f7 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(#000 0,transparent 70%);-webkit-mask-image:linear-gradient(#000 0,transparent 70%);pointer-events:none}
+.eyebrow{position:relative;display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.04em;color:var(--blue);background:#eef2fd;border:1px solid #d7e1fb;padding:7px 12px;border-radius:999px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(19,80,222,.5);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(19,80,222,0)}100%{box-shadow:0 0 0 0 rgba(19,80,222,0)}}
+h1{position:relative;font-family:Dosis,sans-serif;font-weight:800;font-size:clamp(34px,5.4vw,64px);line-height:1.05;letter-spacing:-.01em;max-width:900px;margin:18px auto 0}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{position:relative;font-size:clamp(16px,1.7vw,19px);color:var(--muted);max-width:640px;margin:18px auto 0;line-height:1.55}
+.btns{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{font-weight:700;font-size:15px;padding:14px 22px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.btn.p{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 8px 24px -8px rgba(19,80,222,.55)}
+.works{position:relative;margin-top:16px;font-size:13px;color:var(--muted)}
+.works b{color:var(--ink)}
+
+.demo-wrap{position:relative;max-width:1160px;margin:46px auto 0}
+.demo-wrap::before{content:"";position:absolute;left:8%;right:8%;top:10%;bottom:0;background:radial-gradient(closest-side,rgba(69,172,254,.35),rgba(19,80,222,.12) 60%,transparent);filter:blur(40px);z-index:0}
+.scaler{position:relative;z-index:1;width:100%;aspect-ratio:1280/800}
+.scaler>.stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.rail{position:relative;z-index:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:22px}
+.rail button{font:500 12px var(--mono);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;position:relative;overflow:hidden}
+.rail button span{position:relative;z-index:1}
+.rail button i{position:absolute;left:0;top:0;bottom:0;background:#e6edfd;width:0}
+.rail button.on{color:var(--blue);border-color:#c5d4fa}
+.rail .pp{width:34px;padding:8px 0}
+
+/* ---------- stage (the part that becomes the GIF) ---------- */
+.stage{width:1280px;height:800px;padding:28px;background:linear-gradient(160deg,#f7f9ff,#edf2fe);border-radius:22px;text-align:left;font-size:15px;overflow:hidden}
+.win{position:relative;width:100%;height:100%;background:#fff;border-radius:16px;box-shadow:0 30px 70px -30px rgba(13,37,191,.35),0 0 0 1px rgba(19,80,222,.08);overflow:hidden;display:flex;flex-direction:column}
+.bar{height:50px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#e3e7f0}
+.app{font-weight:900;font-size:16px;letter-spacing:.01em}
+.app small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.conn{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;transition:none}
+.conn img{width:18px;height:18px;object-fit:contain}
+.conn .st{width:7px;height:7px;border-radius:50%;background:#c3c9d6}
+.conn.ok{color:var(--blue);border-color:#c5d4fa;background:#f3f6fe}
+.conn.ok .st{background:#22b573}
+.pop{position:absolute;right:16px;top:58px;width:360px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px -18px rgba(22,32,58,.35);padding:14px;z-index:5}
+.pop h5{font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em;margin-bottom:10px}
+.pop .row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;background:var(--soft)}
+.pop .row img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--line)}
+.pop .row b{display:block;font-size:14px}
+.pop .row span{font-size:12px;color:var(--muted)}
+.pop .row .go{margin-left:auto;font-weight:700;font-size:13px;padding:7px 12px;border-radius:8px;background:var(--blue);color:#fff;white-space:nowrap}
+.pop .row .go.ok{background:#e9f8f1;color:#13915a}
+
+.body{flex:1;display:flex;min-height:0}
+.chat{width:500px;flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.msgs{flex:1;padding:22px 22px 8px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.u{align-self:flex-end;max-width:88%;background:#eef2fd;border-radius:14px 14px 4px 14px;padding:12px 14px;line-height:1.45;font-size:14.5px}
+.a{display:flex;gap:10px;align-items:flex-start}
+.av{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;font:700 12px Lato;display:grid;place-items:center;flex:none;margin-top:1px}
+.ab{flex:1;min-width:0}
+.think{display:flex;gap:4px;padding:8px 0}.think i{width:6px;height:6px;border-radius:50%;background:#b8c2da;animation:blink 1s infinite}.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.tools{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.tools .th{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:var(--muted);padding:9px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+.tools .th img{width:14px;height:14px;object-fit:contain}
+.t{display:flex;align-items:center;gap:10px;padding:7px 12px;font-size:13.5px;border-top:1px solid #f0f3f9}
+.t:first-of-type{border-top:0}
+.t code{font:500 11.5px var(--mono);color:var(--blue);background:#f0f4fe;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.t .ic{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid #c9d3ec;border-top-color:var(--blue)}
+.t.run .ic{animation:spin .7s linear infinite}
+.t.done .ic{border:0;background:#22b573 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reply{line-height:1.55;font-size:14.5px}
+.reply b{font-weight:700}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts span{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.acts span:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
+.comp{margin:10px 18px 18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:74px;font-size:14.5px;line-height:1.45;position:relative;box-shadow:0 4px 14px -8px rgba(22,32,58,.18)}
+.comp .ph{color:#a4adc2}
+.comp .send{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:9px;background:#d9dfec;display:grid;place-items:center}
+.comp .send.on{background:var(--blue)}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+
+.side{flex:1;background:var(--soft);position:relative;min-width:0}
+.sh{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line);background:#fff}
+.sh img{height:20px}
+.tabs{display:flex;gap:4px;margin-left:auto}
+.tabs span{font:500 11.5px var(--mono);color:var(--muted);padding:6px 10px;border-radius:8px}
+.tabs span.on{background:#eef2fd;color:var(--blue)}
+.view{position:absolute;left:0;right:0;top:53px;bottom:0;display:flex;align-items:center;justify-content:center}
+.empty{flex-direction:column;gap:10px;color:#9aa4bb;font-size:14px}
+.empty img{width:46px;opacity:.35;filter:grayscale(1)}
+.lbl{position:absolute;left:22px;top:18px;font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted)}
+.lbl b{color:var(--blue);font-weight:500}
+
+/* artwork view */
+.ed{display:flex;gap:18px;align-items:flex-start}
+.canvas{width:430px;height:300px;background:#fff;border-radius:10px;box-shadow:0 10px 30px -16px rgba(22,32,58,.3);position:relative;display:grid;place-items:center}
+.canvas::before{content:"";position:absolute;inset:18px;border:1.5px dashed #a9bdf3;border-radius:4px}
+.canvas .crop{position:absolute;width:14px;height:14px;border-color:var(--blue);border-style:solid}
+.canvas .c1{left:8px;top:8px;border-width:2px 0 0 2px}.canvas .c2{right:8px;top:8px;border-width:2px 2px 0 0}
+.canvas .c3{left:8px;bottom:8px;border-width:0 0 2px 2px}.canvas .c4{right:8px;bottom:8px;border-width:0 2px 2px 0}
+.canvas svg{width:330px;height:240px}
+.layers{width:200px;background:#fff;border-radius:10px;border:1px solid var(--line);padding:10px}
+.layers h6{font:500 10.5px var(--mono);color:var(--muted);letter-spacing:.06em;margin:2px 4px 8px}
+.ly{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;font-size:13px;margin-top:4px}
+.ly i{width:24px;height:24px;border-radius:6px;background:#eef2fd;color:var(--blue);display:grid;place-items:center;font:700 12px Lato;font-style:normal}
+.ly small{display:block;color:var(--muted);font-size:11px}
+.ly.hi{background:#eef2fd}
+
+/* mockup + storefront */
+.mug{position:relative;width:420px;height:420px;border-radius:14px;overflow:hidden;box-shadow:0 16px 40px -20px rgba(22,32,58,.45)}
+.mug img{width:100%;height:100%;display:block}
+.mug svg{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:multiply}
+.store{display:flex;gap:26px;align-items:center}
+.store .mug{width:330px;height:330px}
+.pdp{width:270px}
+.pdp h4{font-family:Dosis;font-weight:700;font-size:24px;line-height:1.1}
+.pdp .stars{font-size:12px;color:var(--muted);margin:6px 0 16px}
+.pdp label{font-size:12.5px;font-weight:700;display:block;margin-bottom:6px}
+.field{border:1.5px solid var(--blue);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;box-shadow:0 0 0 4px rgba(19,80,222,.1);min-height:44px}
+.chips{display:flex;gap:6px;margin:14px 0 18px}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff}
+.chips span.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.atc{display:block;text-align:center;background:var(--blue);color:#fff;font-weight:700;border-radius:10px;padding:13px;font-size:15px}
+.atc.press{transform:scale(.97);background:var(--deep)}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px 10px 10px;box-shadow:0 16px 40px -16px rgba(22,32,58,.35);white-space:nowrap}
+.toast .pf{width:72px;height:46px;background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;position:relative}
+.toast .pf svg{width:62px;height:40px}
+.toast b{font-size:14px;display:block}
+.toast span{font:500 11px var(--mono);color:var(--muted)}
+.toast .ok{width:22px;height:22px;border-radius:50%;background:#22b573 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px;flex:none}
+
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:20;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.ripple{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid var(--blue);z-index:19;pointer-events:none;opacity:0}
+.fade{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:30;border-radius:16px}
+
+/* capture mode: stage only */
+body.capture{background:#fff}
+body.capture .page,body.capture .note{display:none}
+body.embed .note{display:none}
+body.capture #stage{position:fixed;left:0;top:0;transform:none!important;border-radius:0}
+
+.note{position:fixed;right:16px;bottom:16px;z-index:50;font-size:13px}
+.note summary{cursor:pointer;background:var(--ink);color:#fff;border-radius:999px;padding:9px 14px;list-style:none;font-weight:700}
+.note div{position:absolute;right:0;bottom:46px;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;line-height:1.55;box-shadow:0 18px 50px -18px rgba(22,32,58,.35);color:var(--muted)}
+.note b{color:var(--ink)}
+@media (max-width:760px){.nav .links{display:none}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav">
+    <img src="assets/tib-logo.png" alt="Teeinblue">
+    <div class="links"><a>Features</a><a>Pricing</a><a>Integrations</a><b>AI</b><a>Resources</a></div>
+    <a class="cta">Install app</a>
+  </nav>
+  <section class="hero">
+    <span class="eyebrow"><i></i>TEEINBLUE AI · BUILD PRODUCTS BY CHATTING</span>
+    <h1>Sell personalized products at scale with <em>AI and automation</em></h1>
+    <p class="sub">Automate your end-to-end workflow to launch, sell and fulfill custom products with ease.</p>
+    <div class="btns"><a class="btn p">Try it free on Shopify</a><a class="btn">Sell on other platforms</a></div>
+    <p class="works">Connect Teeinblue to <b>Claude</b>, <b>Codex</b>, <b>Cursor</b> and other AI assistants</p>
+    <div class="demo-wrap">
+      <div class="scaler" id="scaler"></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+</div>
+
+<div class="stage" id="stage">
+  <div class="win">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="app">Claude<small>New chat</small></div>
+      <div class="conn" id="conn"><span class="st"></span><img src="assets/tib-icon.png" alt="">Teeinblue <span id="connTxt">not connected</span></div>
+    </div>
+    <div class="pop" id="pop">
+      <h5>CONNECTORS DIRECTORY</h5>
+      <div class="row"><img src="assets/tib-icon.png" alt=""><div><b>Teeinblue Product Personalizer</b><span>Campaigns, artworks, orders</span></div><span class="go" id="go">Connect</span></div>
+    </div>
+    <div class="body">
+      <div class="chat">
+        <div class="msgs" id="msgs">
+          <div class="u" id="umsg"></div>
+          <div class="a" id="amsg">
+            <div class="av">C</div>
+            <div class="ab">
+              <div class="think" id="think"><i></i><i></i><i></i></div>
+              <div class="tools" id="tools">
+                <div class="th"><img src="assets/tib-icon.png" alt="">TEEINBLUE · ACTIONS</div>
+              </div>
+              <div class="reply" id="reply"></div>
+              <div class="acts" id="acts"><span>Open in Teeinblue</span><span>Generate test print file</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="comp"><span id="comp"></span><span class="send" id="send"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+      <div class="side">
+        <div class="sh"><img src="assets/tib-logo.png" alt="Teeinblue"><div class="tabs"><span id="tabA">Artwork</span><span id="tabM">Mockup</span><span id="tabS">Storefront</span></div></div>
+        <div class="view empty" id="vEmpty"><img src="assets/tib-icon.png" alt=""><span id="emptyTxt">Connect Teeinblue to start</span></div>
+        <div class="view" id="vArt">
+          <div class="lbl">ARTWORK EDITOR · <b>Dog Name Mug</b></div>
+          <div class="ed">
+            <div class="canvas"><i class="crop c1"></i><i class="crop c2"></i><i class="crop c3"></i><i class="crop c4"></i>
+              <svg viewBox="0 0 330 240" id="artSvg"></svg>
+            </div>
+            <div class="layers"><h6>LAYERS</h6>
+              <div class="ly" id="ly1"><i>T</i><div>Pet name<small>Text · script font</small></div></div>
+              <div class="ly" id="ly2"><i>✦</i><div>Paw<small>Clipart</small></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="view" id="vMock">
+          <div class="lbl">MOCKUP PREVIEW · <b>11oz White Mug</b></div>
+          <div class="mug" id="mug1"><img src="assets/mug-blank.jpg" alt="White mug"><svg viewBox="0 0 900 900" id="mugSvg1"></svg></div>
+        </div>
+        <div class="view" id="vStore">
+          <div class="lbl">SHOPPER VIEW · <b>LIVE PREVIEW</b></div>
+          <div class="store">
+            <div class="mug" id="mug2"><img src="assets/mug-blank.jpg" alt="White mug"><svg viewBox="0 0 900 900" id="mugSvg2"></svg></div>
+            <div class="pdp">
+              <h4>Custom Dog Name Mug</h4>
+              <div class="stars">11oz · White</div>
+              <label>Your dog's name</label>
+              <div class="field" id="field"></div>
+              <div class="chips"><span class="on">Script</span><span>Serif</span><span>Rounded</span></div>
+              <span class="atc" id="atc">Add to cart</span>
+            </div>
+          </div>
+          <div class="toast" id="toast"><span class="ok"></span><div><b>Order #1052 · print-ready file generated</b><span>AUTOMATIC · PNG / PDF / SVG</span></div><div class="pf"><svg viewBox="0 0 330 240" id="pfSvg"></svg></div></div>
+        </div>
+      </div>
+    </div>
+    <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.4 1.3L9.6 19z" fill="#16203a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <div class="ripple" id="ripple"></div>
+    <div class="fade" id="fade"></div>
+  </div>
+</div>
+
+<details class="note"><summary>Ghi chú</summary><div>
+<b>Kịch bản minh hoạ, chạy lặp 24 giây.</b> Mỗi việc Claude làm đều là tool có trong KB "AI Connection (MCP)": tạo artwork với layer text và clipart, tạo campaign, gắn product + mockup, render mockup preview, tạo test print file. Không nói publish lên Shopify/Etsy vì KB chưa rõ. File in tự tạo cho mỗi đơn là tính năng thật.<br><br>
+Bấm các nút dưới demo để nhảy bước, nút ❚❚ để dừng. GIF và MP4 cùng nội dung: <b>ai-hero.gif</b>, <b>ai-hero.mp4</b>.<br><br>
+Trước khi lên live: kiểm guideline thương hiệu của Anthropic cho đối tác connector (tên Claude trong khung chat), hoặc thay bằng bản quay màn hình thật trên store test.
+</div></details>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const LOOP=24000;
+
+const PROMPT="Create a personalized mug for dog lovers: the dog's name in a script font with a paw clipart, on my 11oz white mug. Show me a mockup preview.";
+const REPLY="Done. I built the artwork <b>Dog Name Mug</b> (a name text layer and a paw clipart) and the campaign <b>Custom Dog Name Mug</b> on your 11oz White Mug, with a mockup preview. Shoppers type their dog's name and see it live, and every order gets its print-ready file automatically.";
+const TOOLS=[
+  ["Create artwork","Dog Name Mug",6400,7200],
+  ["Add text layer","Pet name · script font",7200,7900],
+  ["Add clipart layer","Paw",7900,8600],
+  ["Create campaign","Custom Dog Name Mug",8600,9400],
+  ["Attach product + mockup","11oz White Mug",9400,10100],
+  ["Render mockup preview","",10100,10900],
+];
+const T={pop:[300,2400],click1:1500,conn:1700,type:[2700,5500],send:5700,think:[5900,6400],
+  art:6400,txt:7900,paw:8600,mock:10900,reply:[11000,13400],acts:13500,store:14600,
+  click2:19300,toast:19600,fade:[23200,LOOP]};
+const NAMES=[[0,"Milo"],[15600,"Luna"],[17300,"Biscuit"]];
+const STEPS=[["1 · Connect",0],["2 · Ask",2700],["3 · Teeinblue builds it",6400],["4 · Shoppers personalize",14600],["5 · Print file, automatic",19300]];
+
+// tool rows
+const toolsEl=$("tools");
+const rows=TOOLS.map(([n,d])=>{const r=document.createElement("div");r.className="t";
+  r.innerHTML=`<span class="ic"></span><span>${n}</span>${d?`<code>${d}</code>`:""}`;toolsEl.appendChild(r);return r});
+
+// design (shared by canvas, mug, print file)
+function design(name,showName=1,showPaw=1,opts={}){
+  const len=Math.max(name.length,1), fs=Math.min(92,560/(len*0.62));
+  const paw=`<g transform="translate(165 62)" fill="#1350DE" opacity="${showPaw}">
+    <ellipse cx="0" cy="12" rx="17" ry="14"/><ellipse cx="-20" cy="-8" rx="7" ry="9" transform="rotate(-18 -20 -8)"/>
+    <ellipse cx="-7" cy="-18" rx="7" ry="9.5"/><ellipse cx="7" cy="-18" rx="7" ry="9.5"/><ellipse cx="20" cy="-8" rx="7" ry="9" transform="rotate(18 20 -8)"/></g>`;
+  const txt=`<text x="165" y="${150+fs*0.18}" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="${fs}" fill="#1350DE" opacity="${showName}">${name}</text>
+    <text x="165" y="205" text-anchor="middle" font-family="Lato" font-weight="700" font-size="13" letter-spacing="4" fill="#16203a" opacity="${showName*0.75}">GOOD DOG CLUB</text>`;
+  return paw+txt;
+}
+// place the 330x240 design on the mug photo (900px coordinates)
+function mugDesign(name,a=1,s=1){
+  return `<g opacity="${a}" transform="translate(458 470) scale(${1.2*s}) translate(-165 -120)">${design(name)}</g>`;
+}
+
+function nameAt(t){
+  // erase + type transitions
+  const seq=[["Milo",0],["Luna",15600],["Biscuit",17300]];
+  for(let i=seq.length-1;i>=0;i--){
+    const [n,at]=seq[i];
+    if(t>=at){
+      if(i===0) return n;
+      const prev=seq[i-1][0], er=380, ty=n.length*110;
+      if(t<at+er){return prev.slice(0,Math.round(prev.length*(1-prog(t,at,at+er))));}
+      if(t<at+er+ty){return n.slice(0,Math.ceil(n.length*prog(t,at+er,at+er+ty)));}
+      return n;
+    }
+  }
+  return "Milo";
+}
+const show=(el,on,disp="")=>{el.style.display=on?disp:"none"};
+
+let cache={};
+function setHTML(el,key,html){if(cache[key]!==html){el.innerHTML=html;cache[key]=html}}
+
+// cursor path: [t,x,y] in window coords
+const GO=[1148,133],ATC=[1040,518];
+const CUR=[[300,700,330],[1300,...GO],[1700,...GO],[2300,1000,260],
+          [17800,900,640],[19000,...ATC],[19500,...ATC],[20300,1100,620]];
+function cursorAt(t){
+  if(t<CUR[0][0]||t>CUR[CUR.length-1][0]) return null;
+  if(t>CUR[3][0]&&t<CUR[4][0]) return null;
+  for(let i=0;i<CUR.length-1;i++){const a=CUR[i],b=CUR[i+1];
+    if(t>=a[0]&&t<=b[0]){const p=ease(prog(t,a[0],b[0]));return [a[1]+(b[1]-a[1])*p,a[2]+(b[2]-a[2])*p]}}
+  return null;
+}
+
+function render(t){
+  t=((t%LOOP)+LOOP)%LOOP;
+  // connector
+  const connected=t>=T.conn;
+  $("conn").classList.toggle("ok",connected);
+  $("connTxt").textContent=connected?"connected":"not connected";
+  $("go").textContent=connected?"Connected ✓":"Connect";$("go").classList.toggle("ok",connected);
+  const pp=t<T.pop[0]?0:t<T.pop[1]-300?1:1-prog(t,T.pop[1]-300,T.pop[1]);
+  $("pop").style.opacity=pp;$("pop").style.transform=`translateY(${(1-pp)*-6}px)`;show($("pop"),pp>0.01);
+
+  // composer typing
+  const typed=Math.floor(PROMPT.length*prog(t,T.type[0],T.type[1]));
+  const sent=t>=T.send;
+  if(!sent){
+    if(t<T.type[0]) setHTML($("comp"),"comp",`<span class="ph">Ask Claude anything…</span>`);
+    else setHTML($("comp"),"comp",PROMPT.slice(0,typed)+`<span class="caret"></span>`);
+  } else setHTML($("comp"),"comp",`<span class="ph">Reply to Claude…</span>`);
+  $("send").classList.toggle("on",!sent&&typed>0);
+  show($("umsg"),sent);if(sent) setHTML($("umsg"),"u",PROMPT);
+  const uIn=prog(t,T.send,T.send+250);$("umsg").style.opacity=uIn;$("umsg").style.transform=`translateY(${(1-uIn)*8}px)`;
+
+  // assistant
+  show($("amsg"),t>=T.think[0],"flex");
+  show($("think"),t>=T.think[0]&&t<T.think[1],"flex");
+  show(toolsEl,t>=T.art);
+  rows.forEach((r,i)=>{const[, ,a,b]=TOOLS[i];show(r,t>=a,"flex");r.classList.toggle("run",t>=a&&t<b);r.classList.toggle("done",t>=b)});
+  const words=REPLY.split(" ");const nw=Math.floor(words.length*prog(t,T.reply[0],T.reply[1]));
+  show($("reply"),t>=T.reply[0]);setHTML($("reply"),"reply",words.slice(0,nw).join(" "));
+  const ac=prog(t,T.acts,T.acts+300);show($("acts"),ac>0,"flex");$("acts").style.opacity=ac;
+
+  // side views
+  const view=t<T.art?"e":t<T.mock?"a":t<T.store?"m":"s";
+  ["vEmpty","vArt","vMock","vStore"].forEach((id,i)=>show($(id),"eams"[i]===view,"flex"));
+  $("emptyTxt").textContent=connected?"Waiting for your request…":"Connect Teeinblue to start";
+  $("tabA").className=view==="a"?"on":"";$("tabM").className=view==="m"?"on":"";$("tabS").className=view==="s"?"on":"";
+
+  if(view==="a"){
+    const n=prog(t,T.txt,T.txt+400), p=prog(t,T.paw,T.paw+400);
+    setHTML($("artSvg"),"art",design("Milo",n.toFixed(2),p.toFixed(2)));
+    show($("ly1"),t>=7200,"flex");show($("ly2"),t>=T.paw,"flex");
+    $("ly1").classList.toggle("hi",t>=7200&&t<T.paw);$("ly2").classList.toggle("hi",t>=T.paw);
+  }
+  if(view==="m"){
+    const k=ease(prog(t,T.mock,T.mock+700));
+    setHTML($("mugSvg1"),"m1",mugDesign("Milo",k.toFixed(2),(0.85+0.15*k).toFixed(3)));
+  }
+  if(view==="s"){
+    const nm=nameAt(t);
+    setHTML($("mugSvg2"),"m2",mugDesign(nm||" "));
+    const typing=t>=15600&&t<19000;
+    setHTML($("field"),"f",nm+(typing?`<span class="caret"></span>`:""));
+    $("atc").classList.toggle("press",t>=T.click2&&t<T.click2+180);
+    const tp=prog(t,T.toast,T.toast+350);show($("toast"),tp>0,"flex");
+    $("toast").style.opacity=tp;$("toast").style.transform=`translate(-50%,${(1-tp)*14}px)`;
+    if(tp>0) setHTML($("pfSvg"),"pf",design(nm));
+  }
+
+  // cursor + clicks
+  const c=cursorAt(t);show($("cursor"),!!c);
+  if(c) $("cursor").style.transform=`translate(${c[0]-4}px,${c[1]-2}px)`;
+  const rp=[[T.click1,...GO],[T.click2,...ATC]].find(([a])=>t>=a&&t<a+500);
+  if(rp){const q=prog(t,rp[0],rp[0]+500);Object.assign($("ripple").style,{left:rp[1]+"px",top:rp[2]+"px",opacity:1-q,transform:`scale(${0.4+q})`})}
+  else $("ripple").style.opacity=0;
+
+  // loop fade
+  $("fade").style.opacity=prog(t,T.fade[0],T.fade[1]);
+  if(t<300) $("fade").style.opacity=1-prog(t,0,300);
+
+  // rail
+  railBtns.forEach((b,i)=>{const a=STEPS[i][1],z=i<STEPS.length-1?STEPS[i+1][1]:LOOP;
+    b.classList.toggle("on",t>=a&&t<z);b.querySelector("i").style.width=(t>=z?100:t<a?0:prog(t,a,z)*100)+"%"});
+}
+
+// rail
+const rail=$("rail");
+const railBtns=STEPS.map(([lab,at])=>{const b=document.createElement("button");b.innerHTML=`<i></i><span>${lab}</span>`;
+  b.onclick=()=>{offset=performance.now()-at;paused&&(pausedAt=at,render(at))};rail.appendChild(b);return b});
+const pp=document.createElement("button");pp.className="pp";pp.textContent="❚❚";rail.appendChild(pp);
+
+// mount stage into the scaler (page mode)
+const capture=/capture=1/.test(location.search);
+const stage=$("stage");
+if(/embed=1/.test(location.search)){document.body.classList.add("embed");
+  const tell=()=>parent.postMessage({aiHeroHeight:document.documentElement.scrollHeight},"*");
+  addEventListener("load",tell);addEventListener("resize",tell);document.fonts.ready.then(tell);setTimeout(tell,800);}
+if(capture){document.body.classList.add("capture")}
+else{
+  $("scaler").appendChild(stage);
+  const fit=()=>{const w=$("scaler").clientWidth;stage.style.transform=`scale(${w/1280})`};
+  addEventListener("resize",fit);fit();
+}
+
+let offset=performance.now(),paused=false,pausedAt=0;
+pp.onclick=()=>{paused=!paused;pp.textContent=paused?"▶":"❚❚";
+  if(paused) pausedAt=(performance.now()-offset)%LOOP; else offset=performance.now()-pausedAt};
+window.__seek=t=>{capture&&(window.__manual=true);render(t)};
+addEventListener("message",e=>{if(e.data&&typeof e.data.seek==="number"){window.__manual=true;render(e.data.seek)}});
+function loop(){if(!window.__manual&&!paused) render(performance.now()-offset);requestAnimationFrame(loop)}
+document.fonts.ready.then(()=>{offset=performance.now();loop()});
+render(0);
+</script>
+</body>
+</html>
