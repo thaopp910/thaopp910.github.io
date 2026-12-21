@@ -444,8 +444,15 @@ pp.onclick=()=>{paused=!paused;pp.textContent=paused?"▶":"❚❚";
   if(paused) pausedAt=(performance.now()-offset)%LOOP; else offset=performance.now()-pausedAt};
 window.__seek=t=>{capture&&(window.__manual=true);render(t)};
 addEventListener("message",e=>{if(e.data&&typeof e.data.seek==="number"){window.__manual=true;render(e.data.seek)}});
-function loop(){if(!window.__manual&&!paused) render(performance.now()-offset);requestAnimationFrame(loop)}
+// every time the demo scrolls into view it restarts from "1 · Connect"; off screen it waits on the first frame
+let inView=capture;
+function loop(){if(!window.__manual&&!paused&&inView) render(performance.now()-offset);requestAnimationFrame(loop)}
 document.fonts.ready.then(()=>{offset=performance.now();loop()});
+if(!capture) new IntersectionObserver(([e])=>{
+  if(window.__manual) return;
+  if(!e.isIntersecting){inView=false;render(0)}
+  else if(!inView&&e.intersectionRatio>=.35){inView=true;paused=false;pp.textContent="❚❚";offset=performance.now()}
+},{threshold:[0,.35]}).observe($("scaler"));
 render(0);
 </script>
 </body>

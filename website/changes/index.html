@@ -4,21 +4,20 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website mới: 7 thay đổi</title>
+<title>Website mới: 8 thay đổi và 5 ý tưởng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <!--
-  Each scene is a 960x540 stage with a deterministic timeline: "Bây giờ" (live-site screenshot, highlight)
-  -> blue wipe -> "Sau khi đổi" (animated mock). ?capture=1&scene=N shows one stage; window.__seek(ms) renders
-  a frame (capture_gifs.py writes gif/<n>.gif). Screenshots: current/ (capture_current.py) and scenes/.
+  SCENES = the 8 changes (before | after, 960x540 stages); ideas.js = ideas (640x360 scenes); PAGES puts both under the page they belong to.
+  ?gif=<key> shows one change or idea alone; window.__seek(ms) renders a frame and window.__dur is its length (make_gifs.py writes gif/*.gif).
 -->
 <style>
 :root{--blue:#1350DE;--deep:#0D25BF;--light:#45ACFE;--yellow:#FFDF8F;--ink:#16203a;--muted:#5d6782;--line:#e3e8f4;--soft:#f5f7fd;--bg:#fff;--ok:#13915a;--bad:#c2372b;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 16px}
 header.top{padding:56px 0 24px;position:relative;overflow:hidden}
 header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(#dfe6f7 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%);z-index:-1}
 .kick{font:500 12px var(--mono);letter-spacing:.06em;color:var(--blue)}
@@ -49,21 +48,14 @@ h1 em{font-style:normal;color:var(--blue)}
 .meta b{color:var(--ink)}
 .meta .dl{margin-left:auto;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 11px;color:var(--ink)}
 .also{font:800 22px Dosis;margin:26px 0 12px}
-.full-frame.fixed{min-height:0}
 .meta .dl + .dl{margin-left:0}
-.full-now{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.full-now img{width:220px;min-width:0;flex:0 1 220px;border-radius:10px;border:1px solid var(--line);display:block}
-.full-now .pill{white-space:nowrap}
-.full-now .arr{font:700 22px Lato;color:var(--blue)}
-.full-frame{width:100%;border:0;display:block;border-radius:18px;box-shadow:0 24px 60px -30px rgba(13,37,191,.45),0 0 0 1px rgba(19,80,222,.1);background:#fff;min-height:600px}
-.grp{margin:60px 0 -10px;font:800 clamp(24px,3vw,32px) Dosis;border-top:1px solid var(--line);padding-top:36px}
 .bar{height:3px;background:var(--line);border-radius:2px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);width:0}
 
 /* ---------- stage ---------- */
 .stage{width:960px;height:540px;position:relative;overflow:hidden;background:#fff;font-size:15px;color:var(--ink)}
 .layer{position:absolute;inset:0;overflow:hidden}
 .bimg{position:absolute;left:0;top:0;width:960px;transform-origin:50% 50%}
-.hl{position:absolute;border:2px solid var(--blue);border-radius:12px;transition:none}
+.hl{position:absolute;border:4px solid #f0a202;border-radius:12px}
 .wipe{position:absolute;top:0;bottom:0;width:100%;background:linear-gradient(90deg,var(--deep),var(--blue) 60%,var(--light));z-index:20}
 .phase{position:absolute;left:18px;top:16px;z-index:25;font:500 12px var(--mono);letter-spacing:.06em;padding:6px 12px;border-radius:999px;color:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
 .endfade{position:absolute;inset:0;background:#fff;z-index:30;pointer-events:none}
@@ -77,7 +69,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .caret{display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px}
 
 /* tables below */
-.part{padding:56px 0 10px}
+.part{padding:56px 0 10px;scroll-margin-top:40px}
 .part h2{font:800 clamp(24px,3vw,32px) Dosis;margin-bottom:6px}
 .part p.s{color:var(--muted);margin-bottom:18px}
 table.pages{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
@@ -94,31 +86,68 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 60px;border-top:1px soli
 
 body.capture{background:#fff}
 body.capture .page{display:none}
-body.capture #cap{position:fixed;left:0;top:0}
-.bypage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+body.capture #cap{position:absolute;left:0;top:0}
+.bypage{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:14px}
 .bypage a.pg{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-decoration:none;color:var(--ink)}
 .bypage a.pg:hover{border-color:#c5d4fa}
 .bypage img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
 .bypage .in{padding:10px 12px 12px}
 .bypage b{font:700 17px Dosis;display:block}
 .bypage .v{font:500 11px var(--mono);color:var(--muted)}
-.bypage .ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.bypage .ch span{font-size:12px;border-radius:999px;padding:3px 9px;background:#eef2fd;color:var(--blue);font-weight:700;white-space:nowrap}
+.bypage .v{display:block;margin-top:2px}
 .part.map{padding:36px 0 0}
 .part.map h2{font:800 clamp(22px,3vw,28px) Dosis}
-.cmp{position:relative;left:50%;transform:translateX(-50%);width:min(1440px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.cmp .lab{display:inline-block;margin-bottom:8px}
-.cmp .frame.now{cursor:default;box-shadow:0 0 0 1px var(--line)}
-.cmp .frame.aft{box-shadow:0 24px 60px -30px rgba(13,37,191,.45),0 0 0 2px var(--blue)}
-.cmp .phase,.cmp .now .endfade{display:none}
-@media (max-width:900px){.cmp{grid-template-columns:1fr;gap:14px}}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.pair .lab{display:inline-block;margin-bottom:6px}
-.pair .mini{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#fff}
-.pair .mini.aft{border:2px solid var(--blue)}
-.pair .mini .stage{position:absolute;left:0;top:0;transform-origin:0 0}
-.pair .phase,.pair .endfade{display:none}
-.anim{font:500 11px var(--mono);color:var(--muted);margin:4px 0 6px}
+/* before | after: two equal cards, one coloured header each, one sentence under each */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{border-radius:16px;overflow:hidden;background:#fff;border:2px solid #aab2c5;display:flex;flex-direction:column}
+.side.aft{border-color:var(--blue)}
+.side .lb{font:700 18px/1 Dosis;color:#fff;background:#566079;padding:11px 16px}
+.side.aft .lb{background:var(--blue)}
+.side .cap{padding:12px 16px 14px;font-size:15.5px;line-height:1.45;border-top:1px solid var(--line);flex:1}
+.side .frame{border-radius:0;box-shadow:none}
+.side.now .frame{cursor:default}
+.side iframe.live{position:absolute;left:0;top:0;width:1440px;height:810px;border:0;transform-origin:0 0}
+.cmp + .cmp{margin-top:20px}
+.sub2{font:700 19px Dosis;margin:22px 0 10px}
+.endfade{display:none}
+/* one section per website page */
+.page-sec{padding:64px 0 8px;scroll-margin-top:40px}
+.page-sec + .page-sec{border-top:1px solid var(--line);margin-top:48px}
+.page-sec>h2{font:800 clamp(30px,4vw,44px)/1.1 Dosis}
+.page-sec .also-in{margin-top:6px;color:var(--muted);font-size:15px}
+.idh{font:800 24px Dosis;margin:44px 0 14px}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ideas.four{grid-template-columns:1fr 1fr}
+.idea{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.idea.pick{border:2px solid #f0b429}
+.idea .ifr{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+.idea .tx{padding:14px 16px 16px;font-size:15px;line-height:1.5;flex:1;display:flex;flex-direction:column}
+.idea h4{font:700 20px/1.2 Dosis;margin-bottom:8px}
+.idea .pk{align-self:flex-start;font-size:13px;font-weight:700;background:#ffe9b3;color:#5c4300;border-radius:6px;padding:1px 9px;margin-bottom:7px}
+.idea .bf{color:var(--muted);margin-bottom:6px}
+.idea .bf b,.idea .af b{font-weight:700}.idea .af b{color:var(--blue)}
+.idea .nd{color:var(--muted);font-size:13.5px;margin-top:auto;padding-top:10px;display:flex;gap:10px;align-items:flex-end;justify-content:space-between}
+.idea .nd a{flex:none;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:5px 10px}
+/* idea scene, 640x360 */
+.ist{position:absolute;left:0;top:0;width:640px;height:360px;transform-origin:0 0;overflow:hidden;background:#f1f5fe;color:var(--ink);font:16px/1.4 Lato,sans-serif}
+.ist .ib{position:absolute;inset:0}
+.ihd{position:absolute;left:0;right:0;top:18px;text-align:center}.ihd b{display:block;font:800 25px/1.15 Dosis}.ihd span{color:var(--muted);font-size:15px}
+.itop{position:absolute;left:0;right:0;top:62px;display:flex;justify-content:center}
+.imid{position:absolute;left:0;right:0;top:66px;bottom:14px;display:flex;align-items:center;justify-content:center}.imid.low{top:106px}
+.ift{position:absolute;left:0;right:0;bottom:14px;display:flex;gap:22px;justify-content:center;font-weight:700;font-size:15px}.ift i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.ist .bx{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 14px}
+.ist .col{display:flex;flex-direction:column;gap:8px}.ist .rw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ist .c{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;white-space:nowrap}
+.ist .c.on,.ist .bt{background:var(--blue);border-color:var(--blue);color:#fff}
+.ist .bt{border-radius:10px;padding:10px 16px;font-weight:700;text-align:center;white-space:nowrap}
+.ist .big{font:800 38px/1 Dosis;color:var(--blue)}.ist .mu{color:var(--muted)}
+.ist .mg{position:relative;flex:none;border-radius:12px;overflow:hidden;background:url(scenes/mug-blank.jpg) center/cover}
+.ist .mg svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.ist .todo{width:16px;height:16px;border-radius:50%;border:2px solid #b8c2da;flex:none}
+.ist .no{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;flex:none;font-size:14px}
+@media (max-width:1100px){.ideas{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.cmp,.ideas,.ideas.four{grid-template-columns:1fr}}
+@media (max-width:1100px){.bypage{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.bypage{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.big3,.steps{grid-template-columns:1fr 1fr}.pages td:first-child{white-space:normal}}
 </style>
@@ -127,32 +156,30 @@ body.capture #cap{position:fixed;left:0;top:0}
 <div class="page">
 <header class="top"><div class="wrap">
   <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026</div>
-  <h1>Website mới: <em>8 thay đổi</em></h1>
-  <p class="lead">Mỗi thay đổi có hai khung cạnh nhau: bên trái là trang live hôm nay (chỗ sẽ đổi khoanh xanh), bên phải là sau khi đổi, chạy lặp lại. Bấm khung bên phải để xem lại từ đầu.</p>
+  <h1>Website mới: <em>8 thay đổi</em> và 5 ý tưởng</h1>
+  <p class="lead">Xếp theo từng trang. Mỗi thay đổi có hai khung bằng nhau: bên trái là trang live hôm nay, chỗ sẽ đổi khoanh vàng; bên phải là sau khi đổi. Trang nào có ý tưởng thêm thì nằm ngay bên dưới. Bấm vào khung để chạy lại từ đầu.</p>
   <div class="big3">
     <div><b>1. Nói rõ AI + automation</b><span>Từ tiêu đề đầu trang đến từng trang con</span></div>
     <div><b>2. Cho bấm thử nhiều hơn</b><span>Demo sản phẩm, AI, đơn hàng chạy ngay trên trang</span></div>
     <div><b>3. Trang con rõ hơn</b><span>Integrations, Features, Pricing</span></div>
     <div><b>4. Giao diện gọn hơn</b><span>Nút cài luôn thấy trên điện thoại, gõ thử ngay màn đầu</span></div>
   </div>
-  <div class="how"><span class="pill now">BÂY GIỜ</span> → <span class="pill aft">SAU KHI ĐỔI</span> · mỗi cảnh có GIF để gửi team</div>
 </div></header>
 <nav class="toc"><div class="wrap" id="toc"></div></nav>
 <section class="part map" id="map"><div class="wrap">
-  <h2>Đổi ở trang nào</h2>
-  <p class="s" style="color:var(--muted)">Bấm số để tới thay đổi đó.</p>
+  <h2>Chọn trang</h2>
   <div class="bypage" id="bypage"></div>
 </div></section>
 <main class="wrap" id="scenes"></main>
 
 <section class="part" id="order"><div class="wrap">
-  <h2>Thứ tự làm</h2>
+  <h2>Thứ tự làm 8 thay đổi</h2>
   <p class="s">Làm trên bản copy của theme, không đụng theme live.</p>
   <div class="steps">
     <div><span class="mono">BƯỚC 1</span><b>Sửa nhanh</b><span>"Personlizer", "Affliate", H1 trùng ở Boundless; số chưa có nguồn (40 hours, 65%, EU 15M+ / $450M / #1, Enterprise 900K, 60% lower fees); số đối tác lệch (22+ / 30+ / 35+). Không cần thiết kế.</span></div>
-    <div><span class="mono">BƯỚC 2</span><b>Trang chủ</b><span>Thay đổi 1 và 4</span></div>
-    <div><span class="mono">BƯỚC 3</span><b>Shopify, Boundless, Features</b><span>Thay đổi 2, 3, 6 và 8</span></div>
-    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 5 và 7</span></div>
+    <div><span class="mono">BƯỚC 2</span><b>Trang chủ</b><span>Thay đổi 1 và 3</span></div>
+    <div><span class="mono">BƯỚC 3</span><b>Shopify, Boundless, Features</b><span>Thay đổi 2, 4, 5 và 6</span></div>
+    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 7 và 8</span></div>
   </div>
 </div></section>
 <footer><div class="wrap">Phần "Bây giờ" là ảnh chụp teeinblue.com ngày 21/12/2026. Phần "Sau khi đổi" là minh hoạ, không lặp những gì site đã có (trang Hey AI, section MCP ở Enterprise, bảng AI ở Compare, demo ở trang chủ và Etsy, Design Studio sandbox ở Features).</div></footer>
@@ -167,7 +194,6 @@ const pop=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.p
 const typeIn=(s,t,a,b)=>s.slice(0,Math.floor(s.length*prog(t,a,b)));
 const h=(tag,cls,html,style)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(style)e.style.cssText=style;return e};
 const CUR='<svg viewBox="0 0 24 24"><path d="M4 2l15 9.5-6.4 1.3L9.6 19z" fill="#16203a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-const B0=4600,W1=4950,A0=5300; // before ends, wipe midpoint, after starts (after phase plays at sc.speed, default 1.5x slower)
 
 // shared mug design
 function design(name,font="Dancing Script",color="#1350DE"){
@@ -463,90 +489,107 @@ SCENES.push({key:"mobile",group:"Giao diện",title:"Trang Shopify trên điện
    c.firstChild.style.transform=`scale(${tap(700)||tap(2500)||tap(7400)?0.8:1})`;
   }}});
 
+</script>
+<script src="ideas.js"></script>
+<script>
 /* ================= ENGINE ================= */
-const durOf=sc=>A0+(sc.afterLen||6600)*(sc.speed||1.5)+(sc.hold??1400);
-function makeStage(sc){
-  const st=h("div","stage");st.dur=durOf(sc);const DUR=st.dur,SP=sc.speed||1.5;
-  const bl=h("div","layer"),al=h("div","layer");
-  const q=(L)=>k=>L.querySelector(`[data-k="${k}"]`);
-  if(sc.before.build){sc.before.build(bl)}else if(sc.before.custom){sc.after.build(bl)}else{
-    const img=h("img","bimg");img.src=sc.before.img;bl.appendChild(img);
-    [sc.before.box,sc.before.box2].filter(Boolean).forEach(b=>{const e=h("div","hl");Object.assign(e.style,{left:b[0]+"px",top:b[1]+"px",width:b[2]+"px",height:b[3]+"px"});bl.appendChild(e)});
-  }
-  sc.after.build(al);
-  const wipe=h("div","wipe"),ph=h("div","phase"),fd=h("div","endfade");
-  st.append(bl,al,wipe,ph,fd);
-  const qb=q(bl),qa=q(al);
+/* order = numbering on the page; now/aft = the sentence under each frame */
+const META={
+ hero:{t:"Hero AI",now:"Tiêu đề chung chung, chưa nhắc tới AI hay automation.",aft:"Tiêu đề nói rõ AI và automation. Ngay dưới, Claude tạo một sản phẩm từ một câu chat, khách gõ tên, đơn ra file in."},
+ "ai-shopper":{t:"AI cho người mua",now:"Muốn thấy hiệu ứng AI phải tải ảnh lên rồi chờ, tối đa 3 ảnh mỗi giờ.",aft:"Có ảnh mẫu sẵn kết quả, bấm kiểu nào thấy ngay kiểu đó. Vẫn tải được ảnh của mình. (Hiệu ứng trong cảnh là minh hoạ.)"},
+ automation:{t:"Automation",now:"3 bước bằng chữ, không thấy automation làm gì.",aft:"Một đơn hàng chạy qua từng bước, ghi rõ bước nào tự động, bước nào bấm một click."},
+ demo:{t:"Demo gõ thử",now:"Đầu trang là video, chỉ xem được. Trang Boundless cũng chưa có demo.",aft:"Khách gõ tên, đổi font, đổi màu ngay đầu trang. Dùng lại widget đã có ở trang chủ."},
+ mobile:{t:"Nút cài trên điện thoại",now:"Nút cài nằm dưới màn hình đầu, lướt xuống là mất.",aft:"Thanh cài luôn nằm ở đáy màn hình, và gõ thử được ngay màn hình đầu."},
+ "features-automation":{t:"Gõ thử 14 kiểu, thêm automation",now:"14 kiểu cá nhân hoá là video, không tự thử được.",aft:"Đi dọc hành lang, bấm kiểu nào là gõ thử kiểu đó.",now2:"Chỉ có automation ở khâu xử lý đơn.",aft2:"Thêm nhóm automation khi setup sản phẩm: tự điền, sửa hàng loạt, thử file in, đặt nhiều size."},
+ integrations:{t:"Lọc nhanh nhà in",now:"Hơn 50 thẻ, mỗi thẻ một đoạn dài, phải cuộn để tìm.",aft:"Lọc theo cách kết nối, có ô tìm, thẻ gọn. Bấm một nhà in là thấy đơn được gửi sang."},
+ pricing:{t:"Giá 3 nền tảng một trang",now:"Trang Pricing chỉ có giá Shopify.",aft:"Có tab Shopify, Etsy, Boundless. Máy tính phí đổi theo tab."}};
+const ORDER=Object.keys(META), byKey=k=>SCENES.find(s=>s.key===k), numOf=k=>ORDER.indexOf(k)+1;
+const PAGES=[["home","Trang chủ","home",["hero","ai-shopper","automation"],[]],["shopify","Shopify","shopify",["demo","mobile"],["ai-shopper","automation"]],["etsy","Etsy","etsy",[],["automation","mobile"]],["boundless","Boundless","boundless",[],["ai-shopper","demo","mobile"]],["features","Features","features",["features-automation"],[]],["integrations","Integrations","integrations",["integrations"],[]],["pricing","Pricing","pricing",["pricing"],[]]];
+
+const qOf=L=>k=>L.querySelector(`[data-k="${k}"]`);
+function makeNow(sc,img,box){
+  const st=h("div","stage"),L=h("div","layer");st.appendChild(L);
+  if(!img&&sc.before.build){sc.before.build(L);st.anim=sc.before.render?t=>sc.before.render(L,t,qOf(L)):null;st.still=t=>st.anim&&st.anim(t);return st}
+  const im=h("img","bimg");im.src=img||sc.before.img;L.appendChild(im);
+  (img?[box]:[sc.before.box,sc.before.box2]).filter(Boolean).forEach(b=>L.appendChild(h("div","hl",null,`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`)));
+  return st;
+}
+function makeAft(sc){
+  const st=h("div","stage"),L=h("div","layer"),SP=sc.speed||1.5;st.appendChild(L);sc.after.build(L);
+  st.dur=(sc.afterLen||6600)*SP+(sc.hold??1400);
+  st.render=t=>sc.after.render(L,t/SP,qOf(L));
+  return st;
+}
+/* idea stage: patch the DOM instead of rebuilding it, so images do not flicker */
+function morph(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  for(const {name} of [...a.attributes])if(!b.hasAttribute(name))a.removeAttribute(name);
+  for(const {name,value} of [...b.attributes])if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+  const x=[...a.childNodes],y=[...b.childNodes];
+  y.forEach((n,i)=>x[i]?morph(x[i],n):a.appendChild(n));x.slice(y.length).forEach(n=>n.remove());
+}
+function makeIdea(d){
+  const st=h("div","ist",'<div class="ib"></div><div class="cursor"></div>'),ib=st.firstChild,cu=st.lastChild;let last="";st.dur=d.len+900;cu.style.left=cu.style.top="0";
+  const pos=sel=>{const e=ib.querySelector(`[data-t="${sel}"]`);if(!e)return null;const S=st.getBoundingClientRect(),k=S.width/640||1,r=e.getBoundingClientRect();return [(r.left+r.width*.6-S.left)/k,(r.top+r.height*.6-S.top)/k]};
+  const memo={};
   st.render=t=>{
-    t=((t%DUR)+DUR)%DUR;
-    const before=t<W1;
-    bl.style.display=before?"":"none";al.style.display=before?"none":"";
-    if(before){
-      if(sc.before.render){sc.before.render(bl,t,qb)}else if(sc.before.custom){sc.after.before_render(bl,t*0.75,qb)}else{
-        const b=sc.before.box,cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,z=1+0.035*ease(prog(t,400,B0));
-        const img=bl.querySelector(".bimg");img.style.transformOrigin=`${cx}px ${cy}px`;img.style.transform=`scale(${z})`;
-        bl.querySelectorAll(".hl").forEach(e=>{const a=prog(t,700,1100);e.style.opacity=a;
-          e.style.transformOrigin=`${cx-parseFloat(e.style.left)}px ${cy-parseFloat(e.style.top)}px`;e.style.transform=`scale(${z})`;
-          e.style.boxShadow=`0 0 0 5px rgba(19,80,222,${0.14*prog(t,900,1400)}),0 0 0 2000px rgba(255,255,255,${0.5*prog(t,900,1400)})`});
-      }
-    } else sc.after.render(al,Math.max(0,t-A0)/SP,qa);
-    const w1=prog(t,B0,W1),w2=prog(t,W1,A0);
-    wipe.style.display=t>=B0&&t<A0?"":"none";
-    wipe.style.left=(t<W1?(-100+100*ease(w1)):(100*ease(w2)))+"%";
-    ph.textContent=before?"BÂY GIỜ":"SAU KHI ĐỔI";ph.style.background=before?"#2a3350":"var(--blue)";ph.style.opacity=before?1:1-prog(t,A0+2600,A0+3100);
-    fd.style.opacity=Math.max(1-prog(t,0,250),prog(t,DUR-350,DUR));
+    const html=d.draw(Math.min(t,d.len));
+    if(html!==last){const n=h("div","ib",html);morph(ib,n);last=html}
+    if(!d.cur){cu.style.display="none";return}
+    const P=[[0,[590,330]],...d.cur.map(([a,sel])=>[a,(memo[sel]=pos(sel)||memo[sel]||[590,330])])];
+    let p=P[0][1];
+    for(let i=1;i<P.length;i++){const [b,to]=P[i],drag=d.cur[i-1][1]===(d.cur[i-2]||[])[1],a=Math.max(P[i-1][0],b-700);if(t>=b||drag&&t>=P[i-1][0])p=to;else if(t>=a){const k=ease(prog(t,a,b));p=[p[0]+(to[0]-p[0])*k,p[1]+(to[1]-p[1])*k];break}else break}
+    cu.style.transform=`translate(${p[0]}px,${p[1]}px)`;
+    cu.innerHTML=CUR+d.cur.filter(c=>c[2]).map(c=>clickRing(t,c[0])).join("");
   };
   return st;
 }
+const side=(cls,label,cap)=>{const e=h("div","side "+cls,`<div class="lb">${label}</div><div class="frame"></div><div class="cap">${cap}</div>`);e.fr=e.querySelector(".frame");return e};
+function compare(sc,m,opt={}){
+  const c=h("div","cmp"),a=side("now","Bây giờ",opt.now||m.now),b=side("aft","Sau khi đổi",opt.aft||m.aft);
+  const n=makeNow(sc,opt.img,opt.box);a.fr.appendChild(n);c.append(a,b);c.n=n;
+  if(opt.live){b.fr.style.cursor="default";b.fr.innerHTML=`<iframe class="live" src="${opt.live}" loading="lazy" title="${sc.title}"></iframe>`}
+  else{c.s=makeAft(sc);b.fr.appendChild(c.s)}
+  c.b=b;c.a=a;return c;
+}
 
-
-const PEAK={demo:4900,"ai-shopper":2000,automation:5900,integrations:9450,"features-automation":11700,pricing:6000,mobile:3200};
-const PAGES=[["Shopify","current/shopify.jpg","53.800",[2,3,4,8]],["Trang chủ","current/home.jpg","11.300",[1,3,4]],["Etsy","current/etsy.jpg","2.500",[4,8]],["Pricing","current/pricing.jpg","2.300",[7]],["Features","current/features.jpg","2.200",[6]],["Integrations","current/integrations.jpg","1.000",[5]],["Boundless","current/boundless.jpg","800",[2,3,8]]];
-const SHORT={hero:"Hero AI",demo:"Demo gõ thử","ai-shopper":"AI cho người mua",automation:"Automation",integrations:"Integrations","features-automation":"Features",pricing:"Pricing 3 tab",mobile:"Nút cài trên điện thoại"};
-const capture=/capture=1/.test(location.search);
-if(capture){
-  document.body.classList.add("capture");
-  const n=+(new URLSearchParams(location.search).get("scene")||1);
-  const st=makeStage(SCENES[n-1]);document.getElementById("cap").appendChild(st);
-  window.__seek=t=>st.render(t);window.__dur=st.dur;window.__A0=A0;st.render(0);
-} else {
-  const main=document.getElementById("scenes"),toc=document.getElementById("toc");
-  const live=[],minis=[];
-  document.getElementById("bypage").innerHTML=PAGES.map(([nm,img,v,ns])=>`<a class="pg" href="#s${ns[0]}"><img src="${img}" alt="${nm}" loading="lazy"><div class="in"><b>${nm}</b><div class="ch">${ns.map(n=>`<span onclick="event.preventDefault();location.hash='s${n}'">${n} · ${SHORT[SCENES[n-1].key]}</span>`).join("")}</div></div></a>`).join("");
-  SCENES.forEach((sc,i)=>{
-    const n=i+1;
-    toc.insertAdjacentHTML("beforeend",`<a href="#s${n}">${n} · ${SHORT[sc.key]}</a>`);
-    const sec=h("section","scene");sec.id="s"+n;
-    if(sc.group)main.insertAdjacentHTML("beforeend",`<div class="grp" id="grp-${n}">${sc.group}</div>`);
-    sec.innerHTML=`<div class="sh"><div class="num">${n}</div><div><h2>${sc.title}</h2><p>${sc.lead}</p></div></div>`;
-    if(sc.full){
-      const fixed=sc.fullHeight?`style="height:${sc.fullHeight}px" scrolling="yes"`:'scrolling="no"';
-      sec.insertAdjacentHTML("beforeend",`<div class="full-now"><span class="pill now">BÂY GIỜ</span><img src="${sc.fullBefore||sc.before.img}" alt="Trang hiện tại"><span class="arr">→</span><span class="pill aft">SAU KHI ĐỔI</span></div><iframe class="full-frame${sc.fullHeight?' fixed':''}" src="${sc.full}" ${fixed} title="${sc.title}"></iframe>`);
-      const gifs=sc.stageToo?`<a class="dl" href="gif/${n}-features-try-it.gif" download>⬇ GIF demo</a><a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF automation</a>`:`<a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF</a>`;
-      if(!sc.stageToo){sec.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${gifs}</div>`);main.appendChild(sec);return;}
-      sec.insertAdjacentHTML("beforeend",`<h3 class="also">${sc.stageToo}</h3>`);
-      sc._gifs=gifs;
-    }
-    const cmp=h("div","cmp");
-    const c1=h("div",null,`<span class="pill now lab">BÂY GIỜ</span>`),f1=h("div","frame now");const sb=makeStage(sc);f1.appendChild(sb);c1.appendChild(f1);
-    const c2=h("div",null,`<span class="pill aft lab">SAU KHI ĐỔI</span>`),fr=h("div","frame aft"),bar=h("div","bar","<i></i>");const st=makeStage(sc);fr.appendChild(st);c2.append(fr,bar);
-    cmp.append(c1,c2);sec.appendChild(cmp);minis.push({st:sb,m:f1,t:sc.before.build?1500:1600});
-    sec.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${sc._gifs||`<a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF</a>`}</div>`);
-    main.appendChild(sec);
-    const L={st,fr,bar:bar.firstChild,t0:performance.now(),vis:false,pausedAt:0,len:st.dur-A0};
-    fr.onclick=()=>{L.t0=performance.now()};
-    live.push(L);
+const gif=new URLSearchParams(location.search).get("gif");
+if(gif){
+  document.body.classList.add("capture");const cap=document.getElementById("cap"),sc=byKey(gif);let r;
+  if(sc){const m=META[gif],c=compare(sc,m,gif==="features-automation"?{now:m.now2,aft:m.aft2}:{});cap.style.cssText="width:1400px;padding:14px;background:#fff";cap.appendChild(c);
+    [c.n,c.s].forEach(x=>x.style.transform=`scale(${x.parentNode.clientWidth/960})`);r=c.s;const f=c.s.querySelector("iframe");
+    window.__seek=t=>{r.render(t);c.n.still&&c.n.still(t%7000);if(f&&f.contentWindow.__seek){f.contentWindow.__manual=true;f.contentWindow.__seek(window.__heroT)}};
+  }else{const d=Object.values(IDEAS).flat().find(x=>x.key===gif);r=makeIdea(d);cap.style.cssText="width:640px;height:360px";cap.appendChild(r);window.__seek=r.render}
+  window.__dur=r.dur;window.__seek(0);
+}else{
+  const main=document.getElementById("scenes"),live=[],stages=[];
+  const play=(fr,st,bar,also)=>{const L={fr,st,bar,also,t0:0,vis:false};fr.onclick=()=>L.t0=performance.now();live.push(L)};
+  document.getElementById("bypage").innerHTML=PAGES.map(([id,nm,img,ch,also])=>`<a class="pg" href="#${id}"><img src="current/${img}.jpg" alt=""><div class="in"><b>${nm}</b><span style="font-size:14px;color:var(--muted)">${[(ch.length+also.length)+" thay đổi",IDEAS[id].length&&IDEAS[id].length+" ý tưởng"].filter(Boolean).join(", ")}</span></div></a>`).join("");
+  document.getElementById("toc").innerHTML=PAGES.map(([id,nm])=>`<a href="#${id}">${nm}</a>`).join("")+'<a href="#order">Thứ tự làm</a>';
+  PAGES.forEach(([id,nm,,ch,also])=>{
+    const sec=h("section","page-sec",`<h2>${nm}</h2>`+(also.length?`<p class="also-in">Áp dụng chung với trang khác: ${also.map(k=>`<a href="#s${numOf(k)}">${numOf(k)}. ${META[k].t}</a>`).join(", ")}</p>`:""));sec.id=id;main.appendChild(sec);
+    ch.forEach(k=>{
+      const sc=byKey(k),m=META[k],n=numOf(k),ft=k==="features-automation",b=h("div","scene",`<div class="sh"><div class="num">${n}</div><div><h2>${sc.title}</h2></div></div>`);b.id="s"+n;sec.appendChild(b);
+      const add=c=>{b.appendChild(c);stages.push([c.a.fr,c.n,960]);if(c.s){stages.push([c.b.fr,c.s,960]);const bar=h("div","bar","<i></i>","margin:0;border-radius:0");c.b.fr.after(bar);play(c.b.fr,c.s,bar.firstChild,c.n)}else stages.push([c.b.fr,c.b.fr.firstChild,1440])};
+      if(ft){add(compare(sc,m,{img:sc.fullBefore,live:sc.full}));b.appendChild(h("div","sub2","Thêm nhóm automation khi setup"));add(compare(sc,m,{now:m.now2,aft:m.aft2}))}
+      else add(compare(sc,m));
+      b.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${ft?`<span>Khung "Sau khi đổi" đầu tiên bấm thử được.</span><a class="dl" href="gif/${n}-features-try-it.gif" download>⬇ GIF gõ thử</a><a class="dl" href="gif/${n}-${k}.gif" download>⬇ GIF automation</a>`:`<a class="dl" href="gif/${n}-${k}.gif" download>⬇ GIF</a>`}</div>`);
+    });
+    if(!IDEAS[id].length)return;
+    sec.appendChild(h("h3","idh",`Ý tưởng thêm cho ${id==="home"?"trang chủ":"trang "+nm}`));
+    const g=h("div","ideas"+(IDEAS[id].length===4?" four":""));sec.appendChild(g);
+    IDEAS[id].forEach(d=>{const a=h("article","idea"+(d.pick?" pick":""),`<div class="ifr"></div><div class="tx">${d.pick?'<span class="pk">Nên làm trước</span>':""}<h4>${d.ti}</h4><p class="bf"><b>Bây giờ:</b> ${d.now}</p><p class="af"><b>Ý tưởng:</b> ${d.tx}</p><div class="nd"><span>${d.nd}</span><a href="gif/idea-${id}-${d.key}.gif" download>⬇ GIF</a></div></div>`),f=a.firstChild,st=makeIdea(d);f.appendChild(st);g.appendChild(a);stages.push([f,st,640]);play(f,st)});
   });
-  addEventListener("message",e=>{if(e.data&&e.data.aiHeroHeight){document.querySelectorAll(".full-frame").forEach(f=>{if(f.contentWindow===e.source)f.style.height=e.data.aiHeroHeight+"px"})}});
-  const fit=()=>{live.forEach(L=>{L.st.style.transform=`scale(${L.fr.clientWidth/960})`});minis.forEach(M=>{M.st.style.transform=`scale(${M.m.clientWidth/960})`})};
-  minis.forEach(M=>M.st.render(M.t));
-  addEventListener("load",()=>{fit();setTimeout(()=>minis.forEach(M=>M.st.render(M.t)),300)});
-  addEventListener("resize",fit);fit();
+  const fit=()=>stages.forEach(([f,s,w])=>{s.style.transform=`scale(${f.clientWidth/w})`});
+  addEventListener("resize",fit);addEventListener("load",fit);fit();
+  stages.forEach(([,s])=>s.still&&s.still(1500));live.forEach(L=>L.st.render(0));
+  // every scene restarts from its first frame when it scrolls into view
   const io=new IntersectionObserver(es=>es.forEach(e=>{const L=live.find(l=>l.fr===e.target);
-    if(e.isIntersecting&&!L.vis){L.vis=true;L.t0=performance.now()-L.pausedAt}
-    else if(!e.isIntersecting&&L.vis){L.vis=false;L.pausedAt=(performance.now()-L.t0)%L.len}}),{threshold:.35});
-  live.forEach(L=>{io.observe(L.fr);L.st.render(A0)});
-  (function loop(){live.forEach(L=>{if(L.vis){const t=(performance.now()-L.t0)%L.len;L.st.render(A0+t);L.bar.style.width=t/L.len*100+"%"}});requestAnimationFrame(loop)})();
+    if(!e.isIntersecting)L.vis=false;else if(!L.vis&&e.intersectionRatio>=.35){L.vis=true;L.t0=performance.now()}}),{threshold:[0,.35]});
+  live.forEach(L=>io.observe(L.fr));
+  (function loop(){live.forEach(L=>{if(!L.vis)return;const T=performance.now()-L.t0,t=T%L.st.dur;L.st.render(t);if(L.bar)L.bar.style.width=t/L.st.dur*100+"%";if(L.also&&L.also.still)L.also.still(T%7000)});requestAnimationFrame(loop)})();
+  if(location.hash)addEventListener("load",()=>document.querySelector(location.hash)?.scrollIntoView());
 }
 </script>
 </body>
