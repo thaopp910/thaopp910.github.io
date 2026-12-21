@@ -27,7 +27,7 @@ def make(job):
     idea = name.startswith("idea-")
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome")
-        pg = b.new_page(viewport={"width": 640, "height": 360} if idea else {"width": 1400, "height": 620},
+        pg = b.new_page(viewport={"width": 640, "height": 360} if idea else {"width": 900, "height": 1400},
                         device_scale_factor=1.25 if idea else 1)
         pg.goto(f"{url}?gif={key}", wait_until="networkidle")
         pg.evaluate("document.fonts.ready")

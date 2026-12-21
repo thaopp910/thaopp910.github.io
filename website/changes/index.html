@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <!--
-  SCENES = the 8 changes (before | after, 960x540 stages); ideas.js = ideas (640x360 scenes); PAGES puts both under the page they belong to.
+  SCENES = the 8 changes (before above after, 960x540 stages); ideas.js = ideas (640x360 scenes); PAGES puts both under the page they belong to.
   ?gif=<key> shows one change or idea alone; window.__seek(ms) renders a frame and window.__dur is its length (make_gifs.py writes gif/*.gif).
 -->
 <style>
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
-.wrap{max-width:1360px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 header.top{padding:56px 0 24px;position:relative;overflow:hidden}
 header.top::before{content:"";position:absolute;inset:0;background:radial-gradient(#dfe6f7 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%);z-index:-1}
 .kick{font:500 12px var(--mono);letter-spacing:.06em;color:var(--blue)}
@@ -87,7 +87,7 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 60px;border-top:1px soli
 body.capture{background:#fff}
 body.capture .page{display:none}
 body.capture #cap{position:absolute;left:0;top:0}
-.bypage{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:14px}
+.bypage{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
 .bypage a.pg{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-decoration:none;color:var(--ink)}
 .bypage a.pg:hover{border-color:#c5d4fa}
 .bypage img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
@@ -97,8 +97,8 @@ body.capture #cap{position:absolute;left:0;top:0}
 .bypage .v{display:block;margin-top:2px}
 .part.map{padding:36px 0 0}
 .part.map h2{font:800 clamp(22px,3vw,28px) Dosis}
-/* before | after: two equal cards, one coloured header each, one sentence under each */
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+/* before above after: two equal cards, one coloured header each, one sentence under each */
+.cmp{display:grid;gap:16px}
 .side{border-radius:16px;overflow:hidden;background:#fff;border:2px solid #aab2c5;display:flex;flex-direction:column}
 .side.aft{border-color:var(--blue)}
 .side .lb{font:700 18px/1 Dosis;color:#fff;background:#566079;padding:11px 16px}
@@ -107,7 +107,6 @@ body.capture #cap{position:absolute;left:0;top:0}
 .side .frame{border-radius:0;box-shadow:none}
 .side.now .frame{cursor:default}
 .side iframe.live{position:absolute;left:0;top:0;width:1440px;height:810px;border:0;transform-origin:0 0}
-.cmp + .cmp{margin-top:20px}
 .sub2{font:700 19px Dosis;margin:22px 0 10px}
 .endfade{display:none}
 /* one section per website page */
@@ -116,8 +115,7 @@ body.capture #cap{position:absolute;left:0;top:0}
 .page-sec>h2{font:800 clamp(30px,4vw,44px)/1.1 Dosis}
 .page-sec .also-in{margin-top:6px;color:var(--muted);font-size:15px}
 .idh{font:800 24px Dosis;margin:44px 0 14px}
-.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.ideas.four{grid-template-columns:1fr 1fr}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .idea{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .idea.pick{border:2px solid #f0b429}
 .idea .ifr{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
@@ -145,8 +143,7 @@ body.capture #cap{position:absolute;left:0;top:0}
 .ist .mg svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
 .ist .todo{width:16px;height:16px;border-radius:50%;border:2px solid #b8c2da;flex:none}
 .ist .no{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;flex:none;font-size:14px}
-@media (max-width:1100px){.ideas{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.cmp,.ideas,.ideas.four{grid-template-columns:1fr}}
+@media (max-width:760px){.ideas{grid-template-columns:1fr}}
 @media (max-width:1100px){.bypage{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.bypage{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.big3,.steps{grid-template-columns:1fr 1fr}.pages td:first-child{white-space:normal}}
@@ -157,7 +154,7 @@ body.capture #cap{position:absolute;left:0;top:0}
 <header class="top"><div class="wrap">
   <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026</div>
   <h1>Website mới: <em>8 thay đổi</em> và 5 ý tưởng</h1>
-  <p class="lead">Xếp theo từng trang. Mỗi thay đổi có hai khung bằng nhau: bên trái là trang live hôm nay, chỗ sẽ đổi khoanh vàng; bên phải là sau khi đổi. Trang nào có ý tưởng thêm thì nằm ngay bên dưới. Bấm vào khung để chạy lại từ đầu.</p>
+  <p class="lead">Xếp theo từng trang. Mỗi thay đổi có hai khung: trên là trang live hôm nay, chỗ sẽ đổi khoanh vàng; dưới là sau khi đổi. Trang nào có ý tưởng thêm thì nằm ngay bên dưới. Bấm vào khung để chạy lại từ đầu.</p>
   <div class="big3">
     <div><b>1. Nói rõ AI + automation</b><span>Từ tiêu đề đầu trang đến từng trang con</span></div>
     <div><b>2. Cho bấm thử nhiều hơn</b><span>Demo sản phẩm, AI, đơn hàng chạy ngay trên trang</span></div>
@@ -557,7 +554,7 @@ function compare(sc,m,opt={}){
 const gif=new URLSearchParams(location.search).get("gif");
 if(gif){
   document.body.classList.add("capture");const cap=document.getElementById("cap"),sc=byKey(gif);let r;
-  if(sc){const m=META[gif],c=compare(sc,m,gif==="features-automation"?{now:m.now2,aft:m.aft2}:{});cap.style.cssText="width:1400px;padding:14px;background:#fff";cap.appendChild(c);
+  if(sc){const m=META[gif],c=compare(sc,m,gif==="features-automation"?{now:m.now2,aft:m.aft2}:{});cap.style.cssText="width:900px;padding:14px;background:#fff";cap.appendChild(c);
     [c.n,c.s].forEach(x=>x.style.transform=`scale(${x.parentNode.clientWidth/960})`);r=c.s;const f=c.s.querySelector("iframe");
     window.__seek=t=>{r.render(t);c.n.still&&c.n.still(t%7000);if(f&&f.contentWindow.__seek){f.contentWindow.__manual=true;f.contentWindow.__seek(window.__heroT)}};
   }else{const d=Object.values(IDEAS).flat().find(x=>x.key===gif);r=makeIdea(d);cap.style.cssText="width:640px;height:360px";cap.appendChild(r);window.__seek=r.render}
@@ -578,7 +575,7 @@ if(gif){
     });
     if(!IDEAS[id].length)return;
     sec.appendChild(h("h3","idh",`Ý tưởng thêm cho ${id==="home"?"trang chủ":"trang "+nm}`));
-    const g=h("div","ideas"+(IDEAS[id].length===4?" four":""));sec.appendChild(g);
+    const g=h("div","ideas");sec.appendChild(g);
     IDEAS[id].forEach(d=>{const a=h("article","idea"+(d.pick?" pick":""),`<div class="ifr"></div><div class="tx">${d.pick?'<span class="pk">Nên làm trước</span>':""}<h4>${d.ti}</h4><p class="bf"><b>Bây giờ:</b> ${d.now}</p><p class="af"><b>Ý tưởng:</b> ${d.tx}</p><div class="nd"><span>${d.nd}</span><a href="gif/idea-${id}-${d.key}.gif" download>⬇ GIF</a></div></div>`),f=a.firstChild,st=makeIdea(d);f.appendChild(st);g.appendChild(a);stages.push([f,st,640]);play(f,st)});
   });
   const fit=()=>stages.forEach(([f,s,w])=>{s.style.transform=`scale(${f.clientWidth/w})`});
