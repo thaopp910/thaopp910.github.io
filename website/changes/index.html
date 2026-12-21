@@ -106,6 +106,12 @@ body.capture #cap{position:fixed;left:0;top:0}
 .bypage .ch span{font-size:12px;border-radius:999px;padding:3px 9px;background:#eef2fd;color:var(--blue);font-weight:700;white-space:nowrap}
 .part.map{padding:36px 0 0}
 .part.map h2{font:800 clamp(22px,3vw,28px) Dosis}
+.cmp{position:relative;left:50%;transform:translateX(-50%);width:min(1440px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cmp .lab{display:inline-block;margin-bottom:8px}
+.cmp .frame.now{cursor:default;box-shadow:0 0 0 1px var(--line)}
+.cmp .frame.aft{box-shadow:0 24px 60px -30px rgba(13,37,191,.45),0 0 0 2px var(--blue)}
+.cmp .phase,.cmp .now .endfade{display:none}
+@media (max-width:900px){.cmp{grid-template-columns:1fr;gap:14px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .pair .lab{display:inline-block;margin-bottom:6px}
 .pair .mini{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:#fff}
@@ -121,13 +127,13 @@ body.capture #cap{position:fixed;left:0;top:0}
 <div class="page">
 <header class="top"><div class="wrap">
   <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026</div>
-  <h1>Website mới: <em>9 thay đổi</em></h1>
-  <p class="lead">Mỗi thay đổi có hai ảnh cạnh nhau: bên trái là trang live hôm nay (chỗ sẽ đổi khoanh xanh), bên phải là sau khi đổi. Ngay dưới là cảnh động chạy từ bây giờ sang sau khi đổi; bấm vào khung để xem lại.</p>
+  <h1>Website mới: <em>8 thay đổi</em></h1>
+  <p class="lead">Mỗi thay đổi có hai khung cạnh nhau: bên trái là trang live hôm nay (chỗ sẽ đổi khoanh xanh), bên phải là sau khi đổi, chạy lặp lại. Bấm khung bên phải để xem lại từ đầu.</p>
   <div class="big3">
     <div><b>1. Nói rõ AI + automation</b><span>Từ tiêu đề đầu trang đến từng trang con</span></div>
     <div><b>2. Cho bấm thử nhiều hơn</b><span>Demo sản phẩm, AI, đơn hàng chạy ngay trên trang</span></div>
     <div><b>3. Trang con rõ hơn</b><span>Integrations, Features, Pricing</span></div>
-    <div><b>4. Giao diện gọn hơn</b><span>Nút cài luôn thấy trên điện thoại, so sánh ngắn trước khi cài</span></div>
+    <div><b>4. Giao diện gọn hơn</b><span>Nút cài luôn thấy trên điện thoại, gõ thử ngay màn đầu</span></div>
   </div>
   <div class="how"><span class="pill now">BÂY GIỜ</span> → <span class="pill aft">SAU KHI ĐỔI</span> · mỗi cảnh có GIF để gửi team</div>
 </div></header>
@@ -146,7 +152,7 @@ body.capture #cap{position:fixed;left:0;top:0}
     <div><span class="mono">BƯỚC 1</span><b>Sửa nhanh</b><span>"Personlizer", "Affliate", H1 trùng ở Boundless; số chưa có nguồn (40 hours, 65%, EU 15M+ / $450M / #1, Enterprise 900K, 60% lower fees); số đối tác lệch (22+ / 30+ / 35+). Không cần thiết kế.</span></div>
     <div><span class="mono">BƯỚC 2</span><b>Trang chủ</b><span>Thay đổi 1 và 4</span></div>
     <div><span class="mono">BƯỚC 3</span><b>Shopify, Boundless, Features</b><span>Thay đổi 2, 3, 6 và 8</span></div>
-    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 5, 7 và 9</span></div>
+    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 5 và 7</span></div>
   </div>
 </div></section>
 <footer><div class="wrap">Phần "Bây giờ" là ảnh chụp teeinblue.com ngày 21/12/2026. Phần "Sau khi đổi" là minh hoạ, không lặp những gì site đã có (trang Hey AI, section MCP ở Enterprise, bảng AI ở Compare, demo ở trang chủ và Etsy, Design Studio sandbox ở Features).</div></footer>
@@ -457,42 +463,6 @@ SCENES.push({key:"mobile",group:"Giao diện",title:"Trang Shopify trên điện
    c.firstChild.style.transform=`scale(${tap(700)||tap(2500)||tap(7400)?0.8:1})`;
   }}});
 
-/* 9. A short comparison right above the install button (Shopify) and under the plan (Pricing) */
-const CMP=[["Work with Teeinblue through AI (MCP)","yes","no"],["Time to first launch","10 minutes","2+ hours"],["Reuse personalization options","yes","no"],["Bulk campaign creator","yes","no"],["Multiple uploads for Gen AI effects","yes","no"]];
-const cell=v=>v==="yes"?'<span class="tick"></span>':v==="no"?'<span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#eef0f5;color:#a4adc2;font:700 12px/16px Lato;text-align:center">–</span>':v;
-SCENES.push({key:"compare",title:"So sánh ngắn ngay trên trang Shopify và Pricing",lead:"Lý do chọn Teeinblue đang nằm riêng ở trang Compare (trong menu Resources). Trang Shopify và Pricing kết thúc bằng nút cài, không có so sánh. Thêm khối 5 dòng lấy từ trang Compare ngay trên nút cài, kèm 4.9★ trên Shopify App Store và link sang trang Compare đầy đủ.",where:"Shopify, Pricing",
- speed:1,afterLen:9800,
- before:{img:"scenes/shopify-bottom.jpg",box:[170,318,620,180]},
- after:{
-  build(L){L.innerHTML=`<div class="after-bg"></div>${browser("teeinblue.com/pages/shopify")}
-   <div data-k="pgw" style="position:absolute;left:36px;top:56px;width:888px;height:462px">
-    <div style="position:absolute;left:0;right:0;top:14px;text-align:center"><div data-k="eye" class="mono" style="color:var(--blue)"></div><div style="font:800 25px Dosis;margin-top:3px">Teeinblue vs other product personalizers</div></div>
-    <div style="position:absolute;left:124px;width:640px;top:84px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden">
-     <div style="display:grid;grid-template-columns:1fr 130px 190px;background:var(--soft);font-weight:700;font-size:13px;padding:9px 18px"><span></span><span style="color:var(--blue);text-align:center">Teeinblue</span><span style="color:var(--muted);text-align:center">Other product personalizers</span></div>
-     ${CMP.map((r,i)=>`<div data-k="r${i}" style="display:grid;grid-template-columns:1fr 130px 190px;align-items:center;padding:0 18px;height:39px;border-top:1px solid var(--line);font-size:14.5px"><span>${r[0]}</span><span style="text-align:center;font-weight:700;color:var(--blue)">${cell(r[1])}</span><span style="text-align:center;color:var(--muted)">${cell(r[2])}</span></div>`).join("")}
-    </div>
-    <div style="position:absolute;left:124px;width:640px;top:346px;height:92px;border-radius:14px;background:#0f1a36;color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px;box-sizing:border-box">
-     <div style="font-size:13px;color:#c8d3f5;line-height:1.35"><b style="font:800 22px Dosis;color:#fff">4.9</b> <span style="color:#f5b301;letter-spacing:1px">★★★★★</span><br>402 reviews on the Shopify App Store</div>
-     <div style="flex:1"></div>
-     <a data-k="more" style="color:#9fb4ff;font-size:13.5px;font-weight:700">See the full comparison →</a>
-     <div data-k="cta" style="background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:10px;padding:11px 16px"></div>
-    </div>
-   </div>
-   <div class="cursor" data-k="cur">${CUR}</div>`},
-  render(L,t,q){
-   const pr=t>=5600;const t0=pr?5600:0;
-   q("url").textContent=pr?"teeinblue.com/pages/pricing":"teeinblue.com/pages/shopify";
-   q("eye").textContent=pr?"PRICING · UNDER THE PLAN":"SHOPIFY PAGE · RIGHT ABOVE INSTALL";
-   q("cta").textContent=pr?"Get Started":"Install App on Shopify";
-   q("pgw").style.opacity=pr?prog(t,5600,5900):1;
-   for(let i=0;i<5;i++){const a=prog(t,t0+300+i*320,t0+600+i*320);const r=q("r"+i);r.style.opacity=a;r.style.transform=`translateX(${(1-ease(a))*-14}px)`}
-   const hov=t>=2700&&t<3700;q("more").style.textDecoration=hov?"underline":"none";
-   q("cta").style.boxShadow=t>=4300&&t<4700?"0 0 0 3px #45ACFE":"none";
-   const at=sel=>posOf(L,L.querySelector(sel));const M=at('[data-k="more"]'),C=at('[data-k="cta"]');
-   const P=[[0,700,250],[2200,700,250],[2700,...M],[3500,...M],[4000,...C],[4900,...C],[5500,760,250],[9800,760,250]];
-   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,4300);
-  }}});
-
 /* ================= ENGINE ================= */
 const durOf=sc=>A0+(sc.afterLen||6600)*(sc.speed||1.5)+(sc.hold??1400);
 function makeStage(sc){
@@ -530,9 +500,9 @@ function makeStage(sc){
 }
 
 
-const PEAK={demo:4900,"ai-shopper":2000,automation:5900,integrations:9450,"features-automation":11700,pricing:6000,mobile:3200,compare:4900};
-const PAGES=[["Shopify","current/shopify.jpg","53.800",[2,3,4,8,9]],["Trang chủ","current/home.jpg","11.300",[1,3,4]],["Etsy","current/etsy.jpg","2.500",[4,8]],["Pricing","current/pricing.jpg","2.300",[7,9]],["Features","current/features.jpg","2.200",[6]],["Integrations","current/integrations.jpg","1.000",[5]],["Boundless","current/boundless.jpg","800",[2,3,8]]];
-const SHORT={hero:"Hero AI",demo:"Demo gõ thử","ai-shopper":"AI cho người mua",automation:"Automation",integrations:"Integrations","features-automation":"Features",pricing:"Pricing 3 tab",mobile:"Nút cài trên điện thoại",compare:"So sánh ngắn"};
+const PEAK={demo:4900,"ai-shopper":2000,automation:5900,integrations:9450,"features-automation":11700,pricing:6000,mobile:3200};
+const PAGES=[["Shopify","current/shopify.jpg","53.800",[2,3,4,8]],["Trang chủ","current/home.jpg","11.300",[1,3,4]],["Etsy","current/etsy.jpg","2.500",[4,8]],["Pricing","current/pricing.jpg","2.300",[7]],["Features","current/features.jpg","2.200",[6]],["Integrations","current/integrations.jpg","1.000",[5]],["Boundless","current/boundless.jpg","800",[2,3,8]]];
+const SHORT={hero:"Hero AI",demo:"Demo gõ thử","ai-shopper":"AI cho người mua",automation:"Automation",integrations:"Integrations","features-automation":"Features",pricing:"Pricing 3 tab",mobile:"Nút cài trên điện thoại"};
 const capture=/capture=1/.test(location.search);
 if(capture){
   document.body.classList.add("capture");
@@ -543,8 +513,6 @@ if(capture){
   const main=document.getElementById("scenes"),toc=document.getElementById("toc");
   const live=[],minis=[];
   document.getElementById("bypage").innerHTML=PAGES.map(([nm,img,v,ns])=>`<a class="pg" href="#s${ns[0]}"><img src="${img}" alt="${nm}" loading="lazy"><div class="in"><b>${nm}</b><div class="ch">${ns.map(n=>`<span onclick="event.preventDefault();location.hash='s${n}'">${n} · ${SHORT[SCENES[n-1].key]}</span>`).join("")}</div></div></a>`).join("");
-  const pairOf=sc=>{const d=h("div","pair");const mk=(lab,cls,t)=>{const c=h("div");c.innerHTML=`<span class="pill ${cls} lab">${lab}</span>`;const m=h("div","mini"+(cls==="aft"?" aft":""));const st=makeStage(sc);m.appendChild(st);c.appendChild(m);d.appendChild(c);minis.push({st,m,t});};
-    mk("BÂY GIỜ","now",sc.before.build?1500:1600);mk("SAU KHI ĐỔI","aft",A0+(PEAK[sc.key]||sc.afterLen*0.9)*(sc.speed||1.5));return d};
   SCENES.forEach((sc,i)=>{
     const n=i+1;
     toc.insertAdjacentHTML("beforeend",`<a href="#s${n}">${n} · ${SHORT[sc.key]}</a>`);
@@ -559,12 +527,13 @@ if(capture){
       sec.insertAdjacentHTML("beforeend",`<h3 class="also">${sc.stageToo}</h3>`);
       sc._gifs=gifs;
     }
-    sec.appendChild(pairOf(sc));sec.insertAdjacentHTML("beforeend",`<div class="anim">▶ CẢNH ĐỘNG</div>`);
-    const fr=h("div","frame"),bar=h("div","bar","<i></i>");
-    const st=makeStage(sc);fr.appendChild(st);sec.appendChild(fr);sec.appendChild(bar);
+    const cmp=h("div","cmp");
+    const c1=h("div",null,`<span class="pill now lab">BÂY GIỜ</span>`),f1=h("div","frame now");const sb=makeStage(sc);f1.appendChild(sb);c1.appendChild(f1);
+    const c2=h("div",null,`<span class="pill aft lab">SAU KHI ĐỔI</span>`),fr=h("div","frame aft"),bar=h("div","bar","<i></i>");const st=makeStage(sc);fr.appendChild(st);c2.append(fr,bar);
+    cmp.append(c1,c2);sec.appendChild(cmp);minis.push({st:sb,m:f1,t:sc.before.build?1500:1600});
     sec.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${sc._gifs||`<a class="dl" href="gif/${n}-${sc.key}.gif" download>⬇ GIF</a>`}</div>`);
     main.appendChild(sec);
-    const L={st,fr,bar:bar.firstChild,t0:performance.now(),vis:false,pausedAt:0};
+    const L={st,fr,bar:bar.firstChild,t0:performance.now(),vis:false,pausedAt:0,len:st.dur-A0};
     fr.onclick=()=>{L.t0=performance.now()};
     live.push(L);
   });
@@ -575,9 +544,9 @@ if(capture){
   addEventListener("resize",fit);fit();
   const io=new IntersectionObserver(es=>es.forEach(e=>{const L=live.find(l=>l.fr===e.target);
     if(e.isIntersecting&&!L.vis){L.vis=true;L.t0=performance.now()-L.pausedAt}
-    else if(!e.isIntersecting&&L.vis){L.vis=false;L.pausedAt=(performance.now()-L.t0)%L.st.dur}}),{threshold:.35});
-  live.forEach(L=>{io.observe(L.fr);L.st.render(0)});
-  (function loop(){live.forEach(L=>{if(L.vis){const t=(performance.now()-L.t0)%L.st.dur;L.st.render(t);L.bar.style.width=t/L.st.dur*100+"%"}});requestAnimationFrame(loop)})();
+    else if(!e.isIntersecting&&L.vis){L.vis=false;L.pausedAt=(performance.now()-L.t0)%L.len}}),{threshold:.35});
+  live.forEach(L=>{io.observe(L.fr);L.st.render(A0)});
+  (function loop(){live.forEach(L=>{if(L.vis){const t=(performance.now()-L.t0)%L.len;L.st.render(A0+t);L.bar.style.width=t/L.len*100+"%"}});requestAnimationFrame(loop)})();
 }
 </script>
 </body>
