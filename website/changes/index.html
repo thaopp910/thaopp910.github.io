@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website mới: 8 thay đổi và 5 ý tưởng</title>
+<title>Website mới: 11 thay đổi và 5 ý tưởng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;700;800&family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
@@ -147,20 +147,29 @@ body.capture #cap{position:absolute;left:0;top:0}
 @media (max-width:1100px){.bypage{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.bypage{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.big3,.steps{grid-template-columns:1fr 1fr}.pages td:first-child{white-space:normal}}
+.bot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bot>div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;background:#fff}
+.bot>div:first-child{background:#f3f8f5;border-color:#cfe9dc}
+.bot .mono{display:block;margin-bottom:2px}
+.rules{margin-top:16px;border:1px solid #cfe9dc;background:#f3f8f5;border-radius:14px;padding:12px 16px;font-size:14.5px}
+.rules b{font:700 16px Dosis}
+.new{display:inline-block;vertical-align:middle;font:500 11px var(--mono);letter-spacing:.05em;color:#7a5200;background:var(--yellow);border-radius:999px;padding:3px 9px;margin-left:6px}
+@media (max-width:760px){.bot{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="page">
 <header class="top"><div class="wrap">
-  <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026</div>
-  <h1>Website mới: <em>8 thay đổi</em> và 5 ý tưởng</h1>
+  <div class="kick">TEEINBLUE.COM · ĐỀ XUẤT · 21/12/2026 · CẬP NHẬT 22/12</div>
+  <h1>Website mới: <em>11 thay đổi</em> và 5 ý tưởng</h1>
   <p class="lead">Xếp theo từng trang. Mỗi thay đổi có hai khung: trên là trang live hôm nay, chỗ sẽ đổi khoanh vàng; dưới là sau khi đổi. Trang nào có ý tưởng thêm thì nằm ngay bên dưới. Bấm vào khung để chạy lại từ đầu.</p>
   <div class="big3">
     <div><b>1. Nói rõ AI + automation</b><span>Từ tiêu đề đầu trang đến từng trang con</span></div>
     <div><b>2. Cho bấm thử nhiều hơn</b><span>Demo sản phẩm, AI, đơn hàng chạy ngay trên trang</span></div>
-    <div><b>3. Trang con rõ hơn</b><span>Integrations, Features, Pricing</span></div>
+    <div><b>3. Trang con rõ hơn</b><span>Shopify, Etsy, Compare, Integrations, Features, Pricing</span></div>
     <div><b>4. Giao diện gọn hơn</b><span>Nút cài luôn thấy trên điện thoại, gõ thử ngay màn đầu</span></div>
   </div>
+  <div class="rules"><b>Quy tắc cho mọi thay đổi</b><br>1. Mọi chữ quan trọng (tiêu đề, mô tả, các bước, dòng bảng, giá) viết sẵn trong HTML của theme, để Google và bot AI (GPTBot, ClaudeBot, PerplexityBot, vốn không chạy JavaScript) đọc được. 2. Cả site chỉ 2 chỗ tự chuyển động, đều chạy một lần rồi dừng: video hero và đơn chạy qua automation. Còn lại đứng yên cho tới khi khách bấm. 3. Ai bật “giảm chuyển động” trên máy thì chỉ thấy bản tĩnh. Dưới mỗi thay đổi có ô ghi phần nào bot đọc, phần nào động. Trong cảnh minh hoạ, con trỏ bấm thay khách.</div>
 </div></header>
 <nav class="toc"><div class="wrap" id="toc"></div></nav>
 <section class="part map" id="map"><div class="wrap">
@@ -170,16 +179,16 @@ body.capture #cap{position:absolute;left:0;top:0}
 <main class="wrap" id="scenes"></main>
 
 <section class="part" id="order"><div class="wrap">
-  <h2>Thứ tự làm 8 thay đổi</h2>
+  <h2>Thứ tự làm 11 thay đổi</h2>
   <p class="s">Làm trên bản copy của theme, không đụng theme live.</p>
   <div class="steps">
-    <div><span class="mono">BƯỚC 1</span><b>Sửa nhanh</b><span>"Personlizer", "Affliate", H1 trùng ở Boundless; số chưa có nguồn (40 hours, 65%, EU 15M+ / $450M / #1, Enterprise 900K, 60% lower fees); số đối tác lệch (22+ / 30+ / 35+). Không cần thiết kế.</span></div>
+    <div><span class="mono">BƯỚC 1</span><b>Sửa nhanh</b><span>"Personlizer", "Affliate", H1 trùng ở Boundless; số chưa có nguồn (40 hours, 65%, EU 15M+ / $450M / #1, Enterprise 900K, 60% lower fees); số đối tác lệch (22+ / 30+ / 35+). Không cần thiết kế. Khi làm thật: chữ viết sẵn trong HTML, JS chỉ làm chuyển động, demo dưới màn đầu chỉ tải khi cuộn tới.</span></div>
     <div><span class="mono">BƯỚC 2</span><b>Trang chủ</b><span>Thay đổi 1 và 3</span></div>
-    <div><span class="mono">BƯỚC 3</span><b>Shopify, Boundless, Features</b><span>Thay đổi 2, 4, 5 và 6</span></div>
-    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing</b><span>Thay đổi 7 và 8</span></div>
+    <div><span class="mono">BƯỚC 3</span><b>Shopify, Etsy, Boundless, Features</b><span>Thay đổi 2, 4, 5, 6, 7 và 8</span></div>
+    <div><span class="mono">BƯỚC 4</span><b>Integrations, Pricing, Compare</b><span>Thay đổi 9, 10 và 11</span></div>
   </div>
 </div></section>
-<footer><div class="wrap">Phần "Bây giờ" là ảnh chụp teeinblue.com ngày 21/12/2026. Phần "Sau khi đổi" là minh hoạ, không lặp những gì site đã có (trang Hey AI, section MCP ở Enterprise, bảng AI ở Compare, demo ở trang chủ và Etsy, Design Studio sandbox ở Features).</div></footer>
+<footer><div class="wrap">Phần "Bây giờ" là ảnh chụp teeinblue.com ngày 21 và 22/12/2026. Phần "Sau khi đổi" là minh hoạ, không lặp những gì site đã có (trang Hey AI, section MCP ở Enterprise, bảng AI ở Compare, demo ở trang chủ và Etsy, Design Studio sandbox ở Features).</div></footer>
 </div>
 <div id="cap"></div>
 
@@ -489,6 +498,175 @@ SCENES.push({key:"mobile",group:"Giao diện",title:"Trang Shopify trên điện
 </script>
 <script src="ideas.js"></script>
 <script>
+/* ---- 2026-12-22: five new scenes (spliced into index.html after scene 4) ---- */
+const scrollBefore=(img,y0,y1,len=4500)=>({
+  build(L){L.innerHTML=`<img data-k="img" src="${img}" style="position:absolute;left:0;top:0;width:960px"><div style="position:absolute;right:6px;top:8px;bottom:8px;width:6px;border-radius:3px;background:rgba(0,0,0,.08)"><div data-k="thumb" style="width:6px;height:60px;border-radius:3px;background:rgba(19,80,222,.7)"></div></div>`},
+  render(L,t,q){const k=ease(prog(t,600,len));q("img").style.transform=`translateY(${-(y0+(y1-y0)*k)}px)`;q("thumb").style.transform=`translateY(${k*460}px)`}});
+const bars=(rows,max,hi,opt={})=>rows.map(([n,v],i)=>{const w=v/max*100*(opt.grow??1);const on=i===hi;
+  return `<div data-b="${i}" style="display:flex;align-items:center;gap:10px;height:${opt.h||27}px"><span style="width:${opt.lw||118}px;font-size:13px;font-weight:${on?700:400};text-align:right;flex:none">${n}</span><span style="flex:1;position:relative;height:14px;background:#f0f3fa;border-radius:4px"><i style="position:absolute;left:0;top:0;bottom:0;width:${clamp(w,0,100)}%;border-radius:4px;background:${on?'var(--blue)':'#b9cbf6'}"></i></span><b style="width:54px;font-size:13px;color:${on?'var(--blue)':'var(--ink)'};opacity:${opt.grow>=1||opt.grow==null?1:0}">${Number.isInteger(v)?v:v.toFixed(2)}%</b></div>`}).join("");
+const CTC=[["Route Map",35.64],["Upload Photo",35.29],["Street Map",34.39],["Song Search",34.24],["Paragraph Text",33.28],["Single-line Text",33.09],["Clipart",30.30]];
+const XMAS=[["Scrabble",47],["Route Map",43],["Vector",38],["Upload Photo",35],["Clipart",34],["Moon Phase",32],["Street Map",31]];
+const btn=(k,txt,primary)=>`<span data-k="${k}" style="display:inline-block;font-weight:700;font-size:13px;border-radius:9px;padding:8px 13px;${primary?'background:var(--blue);color:#fff':'background:#fff;color:var(--ink);border:1px solid var(--line)'}">${txt}</span>`;
+
+/* ---- 2026-12-22 (2): live counter on home, Shopify builder tiles, Etsy flow ---- */
+const FEED=[["Custom name mug","Single-line Text","United States"],["Pet portrait canvas","Upload Photo · AI style","UK"],["Moon phase necklace","Moon Phase","Germany"],["Family ornament","Clipart","Canada"],["Star map poster","Star Map","Australia"],["Team jersey tee","Single-line Text","United States"],["Street map print","Street Map","France"],["Song lyric plaque","Song Search","United States"]];
+/* Shopify: the 12 builder tiles open a working demo in place */
+const TILES=[["options","Personalized options"],["preview","Live Preview"],["charge","Additional Charge"],["logic","Conditional Logic"],["editor","Design Editor"],["mockup","Mockup Editor"],["products","POD products"],["integrations","POD integrations"],["files","Print-ready files"],["orders","Order management"],["mobile","Mobile responsive"],["sync","Sync product to Shopify"]];
+const B_AT=[["charge",400],["logic",3500],["mockup",6800],["sync",9900]];
+const namesSvg=(ns,a=1)=>`<g opacity="${a}" transform="translate(458 470)">${ns.map((n,i)=>`<text x="0" y="${(i-(ns.length-1)/2)*92+30}" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="84" fill="#1350DE">${n}</text>`).join("")}<text x="0" y="${ns.length*46+70}" text-anchor="middle" font-family="Lato" font-weight="700" font-size="22" letter-spacing="6" fill="#16203a" opacity=".75">GRANDMA'S LOVES</text></g>`;
+SCENES.push({key:"shopify-builder",isNew:1,group:"Trang con",title:"Shopify: 12 ô tính năng, bấm ô nào chạy ô đó",lead:"Khối “All-in-one customized product builder” trên trang Shopify là 12 ô chỉ có icon và tên, bấm không ra gì. Đổi thành bấm ô nào thì bên cạnh chạy thử đúng tính năng đó: Additional Charge, Conditional Logic, Mockup Editor, Sync to Shopify… Tên và một câu mô tả của từng ô vẫn nằm trong HTML.",where:"Shopify (dùng lại cho Etsy, Boundless với bộ ô riêng)",
+ speed:1,afterLen:13200,
+ before:{img:"scenes/shopify-builder.jpg",box:[160,176,640,364]},
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>${browser("teeinblue.com/pages/shopify")}
+   <div style="position:absolute;left:62px;top:66px"><div class="mono" style="color:var(--blue)">TEEINBLUE SOLUTIONS</div><div style="font:800 24px Dosis">All-in-one customized product builder</div></div>
+   <div data-k="tiles" style="position:absolute;left:62px;top:136px;width:380px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+   <div class="card" style="left:460px;top:126px;width:438px;height:372px;padding:14px 16px;overflow:hidden"><div data-k="ttl" style="font:700 18px Dosis"></div><div data-k="desc" style="font-size:12.5px;color:var(--muted);min-height:18px"></div><div data-k="demo" style="position:relative;height:300px;margin-top:8px"></div></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  render(L,t,q){
+   const cur=B_AT.filter(a=>t>=a[1]).pop();const sel=cur?cur[0]:"";const tt=cur?t-cur[1]:0;
+   q("tiles").innerHTML=TILES.map(([k,n])=>{const on=k===sel;const demo=B_AT.some(a=>a[0]===k);return `<div data-t="${k}" style="height:62px;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;background:${on?'var(--blue)':'#fff'};border:1px solid ${on?'var(--blue)':'var(--line)'};color:${on?'#fff':'var(--ink)'}"><b style="font-size:12.5px;line-height:1.2">${n}</b><span style="font:500 9.5px var(--mono);opacity:.8;color:${on?'#fff':'var(--blue)'}">${on?'● PLAYING':demo?'▸ TRY IT':'▸ SEE'}</span></div>`}).join("");
+   const D={charge:["Additional Charge","Charge extra for the options shoppers pick."],logic:["Conditional Logic","Show the right fields for each choice."],mockup:["Mockup Editor","Place the design on your own product mockups."],sync:["Sync product to Shopify","Publish the personalized product to your store."]};
+   q("ttl").textContent=sel?D[sel][0]:"Click any feature";q("desc").textContent=sel?D[sel][1]:"Each one opens a live demo here.";
+   const mug=(svg,w=210)=>`<div style="position:relative;width:${w}px;height:${w}px;border-radius:10px;overflow:hidden;flex:none"><img src="scenes/mug-blank.jpg" style="width:100%;display:block"><svg viewBox="0 0 900 900" style="position:absolute;inset:0;mix-blend-mode:multiply">${svg}</svg></div>`;
+   const chk=(on,txt,price,k)=>`<div data-x="${k}" style="display:flex;align-items:center;gap:8px;border:1px solid ${on?'#c5d4fa':'var(--line)'};background:${on?'#f3f6fe':'#fff'};border-radius:8px;padding:7px 9px;font-size:13px"><span style="width:15px;height:15px;border-radius:4px;border:1.5px solid var(--blue);background:${on?'var(--blue)':'#fff'};display:grid;place-items:center;color:#fff;font-size:10px">${on?'✓':''}</span><span style="flex:1">${txt}</span><b style="color:var(--blue)">${price}</b></div>`;
+   let d="";
+   if(sel==="charge"){const g=tt>=900,e=tt>=1900;const tot=24.99+(g?4:0)+(e?3:0);const prev=24.99+(tt>=1900?4:0);const shown=tt>=900&&tt<1300?24.99+4*ease(prog(tt,900,1300)):tt>=1900&&tt<2300?prev+3*ease(prog(tt,1900,2300)):tot;
+     d=`<div style="display:flex;gap:14px">${mug(mugSvg("Luna","Dancing Script","#1350DE"))}<div style="flex:1;display:flex;flex-direction:column;gap:7px"><div style="font-size:12px;font-weight:700">Name</div><div style="border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px">Luna</div>${chk(g,"Gift box","+$4.00","g")}${chk(e,"Engrave the back","+$3.00","e")}<div style="margin-top:6px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:var(--muted)">Total</span><b style="font:800 26px Dosis">$${shown.toFixed(2)}</b></div></div></div>`}
+   if(sel==="logic"){const nk=tt<700?1:3;const N=["Mia","Leo","Ava"];const typed=N.map((n,i)=>i===0?n:typeIn(n,tt,1000+i*500,1300+i*500));const vis=N.slice(0,nk).map((n,i)=>typed[i]).filter(Boolean);
+     d=`<div style="display:flex;gap:14px">${mug(namesSvg(vis.length?vis:["Mia"]))}<div style="flex:1"><div style="font-size:12px;font-weight:700">How many grandkids?</div><div style="display:flex;gap:5px;margin-top:5px">${[1,2,3,4].map(c=>`<span data-x="c${c}" style="width:34px;text-align:center;border-radius:7px;padding:5px 0;font-weight:700;font-size:13px;border:1.5px solid ${c===nk?'var(--blue)':'var(--line)'};color:${c===nk?'var(--blue)':'var(--ink)'};background:#fff">${c}</span>`).join("")}</div>
+       <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">${N.slice(0,nk).map((n,i)=>{const a=i===0?1:prog(tt,700+i*150,1000+i*150);return `<div style="opacity:${a};transform:translateY(${(1-a)*-8}px)"><div style="font-size:11.5px;font-weight:700">Name ${i+1}</div><div style="border:1.5px solid ${i&&tt<1300+i*500&&tt>=1000+i*500?'var(--blue)':'var(--line)'};border-radius:8px;padding:5px 9px;font-size:13px;min-height:29px;background:#fff">${typed[i]}</div></div>`}).join("")}</div></div></div>`}
+   if(sel==="mockup"){const k=ease(prog(tt,700,1900));const x=10+170*k,y=40+20*k,s=1-0.25*k;
+     d=`<div style="position:absolute;left:150px;top:0;width:260px;height:260px;border-radius:10px;overflow:hidden;border:1px dashed ${tt>=1900?'transparent':'#b9c9f4'}"><img src="scenes/mug-blank.jpg" style="width:100%;display:block"><svg viewBox="0 0 900 900" style="position:absolute;inset:0;mix-blend-mode:multiply">${tt>=1900?mugSvg("Milo","Dancing Script","#1350DE",prog(tt,1900,2200)):""}</svg>${tt>=1900?`<div style="position:absolute;left:62px;top:108px;width:138px;height:104px;border:1.5px solid var(--blue);opacity:${1-prog(tt,2400,2900)}"><i style="position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--blue);left:-5px;top:-5px"></i><i style="position:absolute;width:8px;height:8px;background:#fff;border:1.5px solid var(--blue);right:-5px;bottom:-5px"></i></div>`:""}</div>
+       <div data-x="art" style="position:absolute;left:${x}px;top:${y}px;width:130px;height:96px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 20px -10px rgba(0,0,0,.35);transform:scale(${s});transform-origin:0 0;opacity:${tt>=1900?0:1}"><svg viewBox="0 0 330 240" style="width:100%;height:100%">${design("Milo")}</svg></div>
+       <div style="position:absolute;left:0;top:272px;display:flex;gap:6px">${["Front","Back","Lifestyle"].map((m,i)=>`<span style="font-size:12px;border:1px solid ${i?'var(--line)':'var(--blue)'};color:${i?'var(--muted)':'var(--blue)'};font-weight:700;border-radius:7px;padding:4px 9px;background:#fff">${m}</span>`).join("")}</div>`}
+   if(sel==="sync"){const pub=tt>=900;const row=(n,s,a,hl)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-top:1px solid #eef1f7;opacity:${a};background:${hl?'#f3f6fe':'transparent'}"><span style="width:30px;height:30px;border-radius:6px;background:#f1f4fa;overflow:hidden;flex:none">${hl?`<img src="scenes/mug-blank.jpg" style="width:100%">`:""}</span><span style="flex:1;font-size:13px;font-weight:${hl?700:400}">${n}</span><span style="font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#e9f8f1;color:#13915a">${s}</span></div>`;
+     d=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="mono">CAMPAIGN · CUSTOM DOG NAME MUG</span><span data-x="pub" style="font-weight:700;font-size:13px;color:#fff;background:${tt>=700&&tt<900?'var(--deep)':'var(--blue)'};border-radius:8px;padding:7px 12px">${pub?'<span class="tick"></span> Synced':'Sync to Shopify'}</span></div>
+       <div style="margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden"><div style="padding:8px 10px;font-weight:700;font-size:13px;background:#f7f8fb">Your Shopify store · Products</div>${pub?row("Custom Dog Name Mug","Active",prog(tt,1000,1400),1):""}${row("Personalized Star Map Poster","Active",1)}${row("Family Name Ornament","Active",1)}</div>
+       <div style="margin-top:10px;font-size:12.5px;opacity:${prog(tt,1500,1800)}"><span class="tick"></span> Product page, variants and live preview are ready on your store</div>`}
+   q("demo").innerHTML=d;
+   const pz=(s,fb)=>{const e=L.querySelector(s);return e?posOf(L,e):fb};
+   const T=k=>pz(`[data-t="${k}"]`,[200,200]);
+   const tx=pz('[data-x="g"]',[700,300]),ex=pz('[data-x="e"]',[700,330]),c3=pz('[data-x="c3"]',[640,240]),art=pz('[data-x="art"]',[560,280]),pb=pz('[data-x="pub"]',[820,250]);
+   const P=[[0,300,470],[300,...T("charge")],[400,...T("charge")]];
+   if(t<3500)P.push([1000,...tx],[1300,...tx],[2100,...ex],[2300,...ex]);
+   P.push([3300,...T("logic")],[3500,...T("logic")]);if(t>=3500&&t<6800)P.push([4000,...c3],[4200,...c3]);
+   P.push([6600,...T("mockup")],[6800,...T("mockup")]);if(t>=6800&&t<9900)P.push([7400,...art],[7500,...art],[8700,art[0],art[1]]);
+   P.push([9700,...T("sync")],[9900,...T("sync")]);if(t>=9900)P.push([10400,...pb],[10600,...pb],[13200,pb[0]+30,pb[1]+60]);
+   P.sort((a,b)=>a[0]-b[0]);
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+[400,1300,2300,3500,4200,6800,7500,9900,10600].map(a=>clickRing(t,a)).join("");
+  }}});
+
+/* Etsy: how personalization works on Etsy, pre-purchase and post-purchase */
+const poster=(names,date,w=150)=>`<svg viewBox="0 0 150 200" width="${w}" height="${w*4/3}" style="display:block;border-radius:4px;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)"><defs><radialGradient id="mn" cx="40%" cy="40%"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#d8cfae"/></radialGradient></defs><rect width="150" height="200" fill="#121a33"/><circle cx="75" cy="70" r="40" fill="url(#mn)"/><circle cx="92" cy="70" r="40" fill="#121a33" opacity=".55"/><text x="75" y="138" text-anchor="middle" font-family="Lato" font-weight="700" font-size="8" letter-spacing="2" fill="#fff">THE NIGHT WE MET</text><text x="75" y="160" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="${names.length>10?15:17}" fill="#FFDF8F">${names||" "}</text><text x="75" y="178" text-anchor="middle" font-family="Lato" font-size="7" letter-spacing="1.5" fill="#c8d3f5">${date||" "}</text></svg>`;
+const STEPS={pre:["Buyer opens the Preview URL in your listing","Personalizes, gets a Customization ID","Pastes the ID in Etsy's Personalization box","Teeinblue reads the ID, makes the print file"],
+ post:["Buyer orders on Etsy as usual","Teeinblue makes a link for that order","Link goes out by Etsy message or email","Buyer personalizes, print file is made"]};
+const PRE=[0,1900,4700,6900,9300],POST=[9300,11000,12600,14100,17600];
+SCENES.push({key:"etsy-flow",isNew:1,title:"Etsy: xem cách cá nhân hoá chạy trên Etsy, trước và sau khi mua",lead:"Etsy không cho app gắn live preview lên trang sản phẩm, nên Teeinblue có hai cách: khách tự thiết kế trước khi mua (dán Customization ID vào Etsy) hoặc sau khi mua (nhận link). Trang Etsy đang giải thích bằng 3 thẻ tĩnh. Đổi thành hai tab, mỗi tab 4 bước bằng chữ; khách bấm bước nào thì khung bên trên hiện đúng màn hình của bước đó.",where:"Etsy",
+ speed:1,afterLen:17600,
+ before:{img:"scenes/etsy-flow.jpg",box:[100,150,760,380]},
+ after:{
+  render(L,t,q){if(!L._warm){L._warm=1;[500,3000,4500,5500,11500,15000].forEach(w=>etsyRender(L,w,q))}etsyRender(L,t,q)},
+  build(L){L.innerHTML=`<div class="after-bg"></div>
+   <div style="position:absolute;left:0;right:0;top:18px;text-align:center"><div style="font:800 24px Dosis">How personalization works on Etsy</div></div>
+   <div data-k="tabs" style="position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:4px"></div>
+   <div data-k="where" style="position:absolute;left:150px;top:104px;font:500 10.5px var(--mono);letter-spacing:.06em"></div>
+   <div class="card" style="left:150px;top:122px;width:660px;height:290px;overflow:hidden"><div data-k="scr" style="position:absolute;inset:0;padding:16px 18px"></div></div>
+   <div data-k="rail" style="position:absolute;left:60px;right:60px;top:432px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  }});
+function etsyRender(L,t,q){
+   const post=t>=9300,tab=post?"post":"pre",S=post?POST:PRE;const st=Math.min(3,S.filter(a=>t>=a).length-1);const tt=t-S[Math.max(0,st)];
+   q("tabs").innerHTML=[["pre","Pre-purchase customization"],["post","Post-purchase customization"]].map(([k,n])=>`<span data-x="tab-${k}" style="font-weight:700;font-size:14px;padding:7px 16px;border-radius:8px;background:${k===tab?'var(--blue)':'transparent'};color:${k===tab?'#fff':'var(--ink)'}">${n}</span>`).join("");
+   q("rail").innerHTML=STEPS[tab].map((s,i)=>{const on=i===st,done=i<st;return `<div style="border-top:3px solid ${on||done?'var(--blue)':'#d6e1fb'};padding-top:7px;opacity:${on?1:done?.75:.5}"><span style="font:700 13px Dosis;color:var(--blue)">${i+1}</span> <span style="font-size:12.5px;font-weight:${on?700:400}">${s}</span></div>`}).join("");
+   const W={pre:["ON ETSY · YOUR LISTING","ON TEEINBLUE · PREVIEW PAGE","ON ETSY · YOUR LISTING","TEEINBLUE · ORDERS"],post:["ON ETSY · YOUR LISTING","TEEINBLUE · ORDERS","ETSY MESSAGE TO THE BUYER","TEEINBLUE · CUSTOMIZATION LINK"]};
+   q("where").textContent=W[tab][Math.max(0,st)];q("where").style.color=W[tab][Math.max(0,st)].includes("ETSY")&&!W[tab][Math.max(0,st)].includes("TEEINBLUE")?"#a26200":"var(--blue)";
+   const fade=`opacity:${prog(tt,0,300)}`;
+   const listing=(field,btnTxt,pressed,extra="")=>`<div style="display:flex;gap:18px;${fade}"><div style="width:190px;height:250px;border-radius:8px;background:#f3efe8;display:grid;place-items:center">${poster("Mia & Leo","06.21.2019",130)}</div><div style="flex:1"><div style="font-size:17px;font-weight:700">Personalized Moon Phase Poster</div><div style="font:800 22px Dosis;margin:2px 0 8px">$29.00</div>${field}<div data-x="buy" style="margin-top:10px;text-align:center;border-radius:20px;padding:9px;font-weight:700;font-size:14px;background:${pressed?'#2a2a2a':'#16203a'};color:#fff">${btnTxt}</div>${extra}</div></div>`;
+   const ID="TIB-48213";let d="";
+   if(!post){
+    if(st===0)d=listing(`<div style="font-size:12.5px;font-weight:700">Personalization</div><div style="font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:3px">Design your poster here: <span data-x="link" style="color:var(--blue);text-decoration:underline;font-weight:700">preview link</span>, then paste your Customization ID below.</div><div style="margin-top:6px;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:13px;color:#a4adc2">Customization ID</div>`,"Add to cart",0);
+    if(st===1){const nm=typeIn("Mia & Leo",tt,300,1200),dt=tt>=1400?"06.21.2019":"";const sub=tt>=1900,cp=tt>=2400;
+     d=`<div style="display:flex;gap:20px;${fade}"><div style="width:190px;height:250px;border-radius:8px;background:#f5f7fd;display:grid;place-items:center">${poster(nm,dt,140)}</div><div style="flex:1"><div style="font-size:12px;font-weight:700">Your names</div><div style="border:1.5px solid var(--blue);border-radius:8px;padding:6px 9px;font-size:14px;min-height:31px;background:#fff">${nm}${tt>=300&&tt<1300?'<span class="caret"></span>':''}</div><div style="font-size:12px;font-weight:700;margin-top:8px">The date</div><div style="border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:14px;min-height:31px">${dt}</div>
+      ${!sub?`<div data-x="submit" style="margin-top:12px;text-align:center;background:${tt>=1700&&tt<1900?'var(--deep)':'var(--blue)'};color:#fff;font-weight:700;border-radius:9px;padding:9px;font-size:13.5px">Submit my design</div>`:`<div style="margin-top:12px;border:1px solid #c5d4fa;background:#f3f6fe;border-radius:10px;padding:9px 11px;opacity:${prog(tt,1900,2100)}"><div style="font-size:12px;color:var(--muted)">Your Customization ID</div><div style="display:flex;align-items:center;gap:8px"><b style="font:800 22px Dosis;letter-spacing:.04em">${ID}</b><span data-x="copy" style="margin-left:auto;font-size:12px;font-weight:700;border-radius:7px;padding:5px 10px;background:${cp?'#22b573':'var(--blue)'};color:#fff">${cp?'Copied ✓':'Copy'}</span></div><div style="font-size:11.5px;color:var(--muted)">Paste it in the Personalization box on Etsy.</div></div>`}</div></div>`}
+    if(st===2){const v=tt>=500?ID:"";const pr=tt>=1300;d=listing(`<div style="font-size:12.5px;font-weight:700">Personalization</div><div data-x="field" style="margin-top:5px;border:1.5px solid ${v?'var(--blue)':'var(--line)'};border-radius:6px;padding:7px 9px;font-size:14px;font-weight:700;min-height:33px">${v}</div>`,pr?"✓ Order #3187 placed":"Add to cart",tt>=1100&&tt<1300)}
+    if(st===3){const ok=tt>=900;d=`<div style="${fade}"><div class="mono">ORDERS</div><div style="margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden"><div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:#f3f6fe"><b style="width:90px">#3187</b><span style="font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:#fff4dc;color:#a26200">Etsy</span><span style="flex:1;font-size:13px">Moon Phase Poster · ID <b>${ID}</b></span>${ok?'<span class="tick"></span><b style="font-size:13px">Print-ready file</b>':'<span class="spin"></span><span style="font-size:13px">Reading ID…</span>'}</div></div>
+      <div style="display:flex;gap:16px;align-items:center;margin-top:14px;opacity:${prog(tt,900,1300)}">${poster("Mia & Leo","06.21.2019",104)}<div style="font-size:13px"><b>Same design the buyer made</b><div style="color:var(--muted)">Ready to send to your print partner.</div></div></div></div>`}
+   } else {
+    if(st===0){const pr=tt>=900;d=listing(`<div style="font-size:12.5px;color:var(--muted)">You'll get a link to design your poster after checkout.</div>`,pr?"✓ Order #3188 placed":"Buy it now",tt>=700&&tt<900)}
+    if(st===1){const cp=tt>=1000;d=`<div style="${fade}"><div class="mono">ORDERS</div><div style="margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#f3f6fe"><div style="display:flex;gap:14px;align-items:center"><b style="width:90px">#3188</b><span style="font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:#fff4dc;color:#a26200">Etsy</span><span style="flex:1;font-size:13px">Moon Phase Poster · waiting for the buyer's design</span></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;opacity:${prog(tt,300,600)}"><span style="flex:1;font:500 12.5px var(--mono);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px">Customization link for order #3188</span><span data-x="clink" style="font-size:12.5px;font-weight:700;border-radius:8px;padding:7px 11px;background:${cp?'#22b573':'var(--blue)'};color:#fff">${cp?'Copied ✓':'Copy link'}</span></div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px"><span style="width:32px;height:18px;border-radius:9px;background:var(--blue);position:relative"><i style="position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff"></i></span>Auto-send the link by email</div></div></div>`}
+    if(st===2){d=`<div style="${fade};display:flex;flex-direction:column;gap:10px"><div style="align-self:flex-end;max-width:440px;background:#eef2fd;border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:13.5px;opacity:${prog(tt,200,500)}">Thanks for your order! Design your poster here: <span style="color:var(--blue);text-decoration:underline;font-weight:700">your customization link</span></div><div style="align-self:flex-end;font-size:11.5px;color:var(--muted);opacity:${prog(tt,600,800)}">Sent ✓</div><div style="align-self:flex-start;max-width:300px;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:13.5px;opacity:${prog(tt,1000,1300)}">Opening it now, thank you!</div></div>`}
+    if(st===3){const nm=typeIn("Ava & Sam",tt,300,1100),dt=tt>=1300?"09.14.2021":"",sub=tt>=2100;
+     d=`<div style="display:flex;gap:20px;${fade}"><div style="width:190px;height:250px;border-radius:8px;background:#f5f7fd;display:grid;place-items:center">${poster(nm,dt,140)}</div><div style="flex:1"><div class="mono">ORDER #3188</div><div style="font-size:12px;font-weight:700;margin-top:6px">Your names</div><div style="border:1.5px solid var(--blue);border-radius:8px;padding:6px 9px;font-size:14px;min-height:31px;background:#fff">${nm}</div><div style="font-size:12px;font-weight:700;margin-top:8px">The date</div><div style="border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:14px;min-height:31px">${dt}</div>
+      ${!sub?`<div data-x="submit2" style="margin-top:12px;text-align:center;background:${tt>=1900&&tt<2100?'var(--deep)':'var(--blue)'};color:#fff;font-weight:700;border-radius:9px;padding:9px;font-size:13.5px">Submit my design</div>`:`<div style="margin-top:12px;font-size:13.5px;opacity:${prog(tt,2100,2400)}"><span class="tick"></span> <b>Design received.</b> Print-ready file made for order #3188.</div>`}</div></div>`}
+   }
+   q("scr").innerHTML=d;
+   const pos=L._pos||(L._pos={});L.querySelectorAll("[data-x]").forEach(e=>{const p=posOf(L,e);if(p[0]>0)pos[e.dataset.x]=p});
+   const g=k=>pos[k]||[640,300];
+   const P=[[0,700,470],[900,...g("link")],[1300,...g("link")],[3300,...g("submit")],[3700,...g("submit")],[4100,...g("copy")],[4400,...g("copy")],[5000,...g("field")],[5300,...g("field")],[5700,...g("buy")],[6100,...g("buy")],[8800,700,470],[9100,...g("tab-post")],[9400,...g("tab-post")],[9800,...g("buy")],[10100,...g("buy")],[11600,...g("clink")],[12100,...g("clink")],[13000,700,470],[15500,700,470],[15800,...g("submit2")],[16200,...g("submit2")],[17600,700,480]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+[1300,3700,4300,5200,5800,9300,10000,12000,16000].map(a=>clickRing(t,a)).join("");
+}
+/* ---- end ---- */
+
+/* 7. Compare: what only Teeinblue has, filter by need, see each feature */
+const CMP={only:[["Teeinblue AI (MCP)",0],["Reuse personalization options",0],["Bulk campaign creator",0],["Route map (GPX)",0,"route"],["Clock face",0,"clock"],["Spiral text",0],["Dynamic clipart by text",0],["Multiple uploads for Gen AI",0],["Video mockup",0],["Cross-sell personalization",0]],
+ ai:[["Gen AI effects",1],["Multiple uploads for Gen AI",0,"multi"],["Text-to-image",1],["Background remover",1],["Photo enhancer",1],["Face cutout",1],["Portrait sketch",1],["Watercolor",1]]};
+SCENES.push({key:"compare",isNew:1,title:"Compare: lọc theo nhu cầu, bấm là thấy tính năng",lead:"Trang Compare là một bảng dài, phần lớn hai cột đều ✓. Đổi thành: mở đầu bằng những gì chỉ Teeinblue có, lọc theo nhu cầu, bấm một dòng là thấy tính năng chạy. Dòng “60% lower fees” chưa có nguồn đổi thành giá đã xác minh.",where:"Compare (teeinblue-vs-alternatives)",
+ speed:1,afterLen:11200,
+ before:scrollBefore("scenes/compare-full.jpg",420,1500),
+ after:{
+  build(L){L.innerHTML=`<div class="after-bg"></div>${browser("teeinblue.com/pages/teeinblue-vs-alternatives")}
+   <div style="position:absolute;left:62px;top:70px;font:800 23px Dosis">Teeinblue has it all, so you can do it all</div>
+   <div style="position:absolute;right:62px;top:72px;font-size:12.5px;font-weight:700;color:var(--blue);background:#eef2fd;border-radius:999px;padding:5px 12px">$49/mo · 100 free orders every month</div>
+   <div data-k="chips" style="position:absolute;left:62px;top:110px;display:flex;gap:6px"></div>
+   <div style="position:absolute;left:62px;top:152px;width:470px;display:flex;font:500 10.5px var(--mono);color:var(--muted);padding:0 10px"><span style="flex:1">FEATURE</span><span style="width:84px;text-align:center">TEEINBLUE</span><span style="width:84px;text-align:center">OTHERS</span></div>
+   <div data-k="rows" style="position:absolute;left:62px;top:170px;width:470px"></div>
+   <div class="card" style="left:556px;top:152px;width:342px;height:340px;padding:14px 16px"><div class="mono" style="color:var(--blue)">SEE IT</div><div data-k="demo" style="position:relative;height:300px"></div></div>
+   <div class="cursor" data-k="cur">${CUR}</div>`},
+  render(L,t,q){
+   const cat=t<6600?"only":"ai";
+   const CH=[["only","Only in Teeinblue (10)"],["launch","Launch & scale"],["pers","Personalization"],["ai","AI & photos"],["orders","Orders"]];
+   q("chips").innerHTML=CH.map(c=>`<span data-c="${c[0]}" style="font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px;border:1px solid ${c[0]===cat?'var(--blue)':'var(--line)'};background:${c[0]===cat?'var(--blue)':'#fff'};color:${c[0]===cat?'#fff':'var(--ink)'}">${c[1]}</span>`).join("");
+   const sel=t<1500?"":t<4100?"route":t<6600?"clock":t<7700?"":"multi";
+   const fk=prog(t,cat==="ai"?6600:0,(cat==="ai"?6600:0)+500);
+   q("rows").innerHTML=CMP[cat].map((r,i)=>{const on=r[2]&&r[2]===sel;const a=clamp(fk*1.8-i*0.07,0,1);
+     return `<div data-r="${r[2]||i}" style="display:flex;align-items:center;height:30px;padding:0 10px;border-radius:8px;opacity:${a};background:${on?'#eef2fd':'transparent'};box-shadow:${on?'inset 0 0 0 1.5px var(--blue)':'none'};border-bottom:1px solid #eef1f7"><span style="flex:1;font-size:13.5px;font-weight:${on||(!r[1]&&cat!=='only')?700:400}">${r[0]}${r[2]?' <span style="color:var(--blue);font-size:11px">▸ see it</span>':''}</span><span style="width:84px;text-align:center"><span class="tick"></span></span><span style="width:84px;text-align:center">${r[1]?'<span class="tick" style="background-color:#9aa5bf"></span>':'<span style="color:#b4bcd0;font-weight:700">✕</span>'}</span></div>`}).join("");
+   let d="";
+   if(!sel)d=`<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13.5px">Click a feature<br>to see it working</div>`;
+   if(sel==="route"){const k=prog(t,1700,3400);d=`<b style="font:700 16px Dosis">Route map (GPX)</b><div style="font-size:12px;color:var(--muted)">Customers upload a GPX file and see their route on the design.</div>
+     <div style="margin:8px auto 0;width:160px;height:190px;background:#fbf9f4;border:7px solid #2a2a2a;padding:8px;text-align:center"><svg viewBox="0 0 140 140" width="112" height="112"><path d="M0 40H140M0 95H140M35 0V140M100 0V140" stroke="#e8e3d6"/><path d="M18 118C30 96 22 80 44 70S70 82 84 60 76 30 98 24 124 30 122 14" fill="none" stroke="#1350DE" stroke-width="4" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="${300*(1-k)}"/><circle cx="18" cy="118" r="5" fill="#1350DE"/><circle cx="122" cy="14" r="5" fill="#c2372b" opacity="${prog(t,3300,3400)}"/></svg><div style="font:800 11px Dosis;letter-spacing:.08em;white-space:nowrap">BERLIN MARATHON</div><div class="mono" style="font-size:8.5px;white-space:nowrap">42.2 KM · 3:41:07</div></div>
+     <div style="position:absolute;left:0;bottom:-4px;font-size:12px;font-weight:700;color:var(--blue)">⇪ marathon.gpx uploaded</div>`}
+   if(sel==="clock"){const k=ease(prog(t,4500,5800));const hh=7+42/60,mm=42;const ha=(10+(hh-10)*k)*30,ma=(0+mm*k)*6;d=`<b style="font:700 16px Dosis">Clock face</b><div style="font-size:12px;color:var(--muted)">Customers pick a time and the clock face shows it.</div>
+     <div style="display:flex;gap:16px;align-items:center;margin-top:16px"><svg viewBox="0 0 120 120" width="160" height="160"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#16203a" stroke-width="3"/>${[...Array(12)].map((_,i)=>`<path d="M60 8V${i%3?14:18}" stroke="#16203a" stroke-width="${i%3?1.5:3}" transform="rotate(${i*30} 60 60)"/>`).join("")}<path d="M60 60V30" stroke="#16203a" stroke-width="4" stroke-linecap="round" transform="rotate(${ha} 60 60)"/><path d="M60 60V16" stroke="#1350DE" stroke-width="2.5" stroke-linecap="round" transform="rotate(${ma} 60 60)"/><circle cx="60" cy="60" r="3.5" fill="#1350DE"/><text x="60" y="88" text-anchor="middle" font-family="Dancing Script" font-weight="700" font-size="11" fill="#16203a">the moment we met</text></svg>
+     <div><div style="font-size:12px;font-weight:700">Pick a time</div><div style="border:1.5px solid var(--blue);border-radius:8px;padding:6px 10px;margin-top:4px;font-size:15px;font-weight:700;background:#fff">${t<4400?"--:--":"07:42"}</div></div></div>`}
+   if(sel==="multi"){const k=prog(t,8200,9400);d=`<b style="font:700 16px Dosis">Multiple uploads for Gen AI</b><div style="font-size:12px;color:var(--muted)">Customers upload several photos and AI combines them into one image.</div>
+     <div style="display:flex;gap:8px;align-items:center;margin-top:16px"><div style="display:flex;flex-direction:column;gap:6px"><img src="scenes/dog.jpg" style="width:62px;height:70px;object-fit:cover;border-radius:6px"><img src="scenes/dog.jpg" style="width:62px;height:70px;object-fit:cover;border-radius:6px;filter:hue-rotate(160deg) saturate(.6);transform:scaleX(-1)"></div><span style="font:700 20px Lato;color:var(--blue)">→</span>
+     <div style="position:relative;width:180px;height:200px;border-radius:8px;overflow:hidden;background:#f5efe4">${k<1?`<div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--blue)"><span class="spin"></span>Combining photos…</div>`:`<img src="scenes/dog.jpg" style="position:absolute;left:-6px;bottom:0;width:110px;filter:saturate(1.6) contrast(1.1)"><img src="scenes/dog.jpg" style="position:absolute;right:-8px;bottom:0;width:104px;filter:hue-rotate(160deg) saturate(.9) contrast(1.1);transform:scaleX(-1)"><div style="position:absolute;left:0;right:0;top:8px;text-align:center;font:700 20px Dancing Script">Max & Bella</div>`}</div></div>
+     <div style="font-size:11px;color:var(--muted);margin-top:8px">Illustration. The real page shows a real Gen AI result.</div>`}
+   q("demo").innerHTML=d;
+   const pz=(sel2,fb)=>{const e=L.querySelector(sel2);return e?posOf(L,e):fb};
+   const R=pz('[data-r="route"] span',[200,280]),K=pz('[data-r="clock"] span',[200,310]),A=pz('[data-c="ai"]',[420,118]),M=pz('[data-r="multi"] span',[200,215]);
+   const P=[[0,700,470],[900,...R],[1500,...R],[3600,...K],[4100,...K],[6000,...A],[6600,...A],[7200,...M],[7700,...M],[11200,M[0]+60,M[1]+80]];
+   const [x,y]=curAt(P,t);q("cur").style.transform=`translate(${x}px,${y}px)`;q("cur").innerHTML=CUR+clickRing(t,1500)+clickRing(t,4100)+clickRing(t,6600)+clickRing(t,7700);
+  }}});
+
+
+/* what Google and AI bots read (HTML) vs what moves, per change */
+const BOT={hero:["Tiêu đề, câu mô tả và 5 bước của demo viết thành danh sách chữ","Video MP4 chạy một lần khi mở trang, dừng ở khung cuối, có nút xem lại"],
+ demo:["Tiêu đề, tên các ô (tên, font, màu), câu hướng dẫn gõ thử","Chỉ khi khách gõ hoặc bấm"],
+ "ai-shopper":["Tên từng kiểu AI và ảnh kết quả có alt mô tả","Chỉ khi khách bấm một kiểu"],
+ automation:["5 bước có chữ, mỗi bước ghi AUTOMATIC hay 1 CLICK","Một đơn chạy qua 5 bước một lần khi cuộn tới, rồi đứng yên"],
+ "live-now":["Số bán hôm qua và 5 kiểu bán chạy, theme ghi vào HTML mỗi sáng","Không có"],
+ "shopify-builder":["Tên và một câu mô tả của cả 12 ô","Chỉ khung demo bên cạnh, khi khách bấm một ô"],
+ "etsy-flow":["Cả hai tab, mỗi tab 4 bước bằng chữ, có sẵn trong HTML (tab chỉ ẩn bằng CSS)","Chỉ khi khách bấm tab hoặc bấm từng bước, không tự chạy"],
+ compare:["Toàn bộ các dòng của bảng và mô tả từng tính năng; lọc chỉ ẩn bằng CSS","Khung “See it” khi khách bấm một dòng"],
+ integrations:["Tên mọi đối tác, cách kết nối, link sang trang đối tác","Đơn chạy sang nhà in khi khách bấm một đối tác"],
+ "features-automation":["Bản danh sách 14 kiểu kèm mô tả là nội dung chính","Hành lang 3D chỉ tải khi cuộn tới; điện thoại chỉ hiện bản danh sách"],
+ pricing:["Giá và phí của cả 3 tab có sẵn trong HTML","Máy tính phí khi khách kéo"],
+ mobile:["Không đổi","Không có: thanh cài chỉ dính ở đáy màn hình"]};
+const botBox=sc=>{const b=BOT[sc.key];return b?`<div class="bot"><div><span class="mono">GOOGLE + BOT AI ĐỌC (HTML)</span>${b[0]}</div><div><span class="mono">CHUYỂN ĐỘNG</span>${b[1]}</div></div>`:""};
 /* ================= ENGINE ================= */
 /* order = numbering on the page; now/aft = the sentence under each frame */
 const META={
@@ -497,11 +675,15 @@ const META={
  automation:{t:"Automation",now:"3 bước bằng chữ, không thấy automation làm gì.",aft:"Một đơn hàng chạy qua từng bước, ghi rõ bước nào tự động, bước nào bấm một click."},
  demo:{t:"Demo gõ thử",now:"Đầu trang là video, chỉ xem được. Trang Boundless cũng chưa có demo.",aft:"Khách gõ tên, đổi font, đổi màu ngay đầu trang. Dùng lại widget đã có ở trang chủ."},
  mobile:{t:"Nút cài trên điện thoại",now:"Nút cài nằm dưới màn hình đầu, lướt xuống là mất.",aft:"Thanh cài luôn nằm ở đáy màn hình, và gõ thử được ngay màn hình đầu."},
+ "shopify-builder":{t:"12 ô bấm là chạy",now:"12 ô chỉ có icon và tên, bấm không ra gì.",aft:"Bấm ô nào thì bên cạnh chạy thử đúng tính năng đó: thêm phí theo tuỳ chọn, hiện ô theo lựa chọn, đặt thiết kế lên mockup, đồng bộ sang Shopify."},
+ "etsy-flow":{t:"Cá nhân hoá trên Etsy, từng bước",now:"3 thẻ tĩnh giải thích, khó hình dung khách làm gì.",aft:"Hai tab trước và sau khi mua, mỗi tab 4 bước. Bấm bước nào thấy đúng màn hình của bước đó, từ listing Etsy đến file in."},
  "features-automation":{t:"Gõ thử 14 kiểu, thêm automation",now:"14 kiểu cá nhân hoá là video, không tự thử được.",aft:"Đi dọc hành lang, bấm kiểu nào là gõ thử kiểu đó.",now2:"Chỉ có automation ở khâu xử lý đơn.",aft2:"Thêm nhóm automation khi setup sản phẩm: tự điền, sửa hàng loạt, thử file in, đặt nhiều size."},
  integrations:{t:"Lọc nhanh nhà in",now:"Hơn 50 thẻ, mỗi thẻ một đoạn dài, phải cuộn để tìm.",aft:"Lọc theo cách kết nối, có ô tìm, thẻ gọn. Bấm một nhà in là thấy đơn được gửi sang."},
- pricing:{t:"Giá 3 nền tảng một trang",now:"Trang Pricing chỉ có giá Shopify.",aft:"Có tab Shopify, Etsy, Boundless. Máy tính phí đổi theo tab."}};
+ pricing:{t:"Giá 3 nền tảng một trang",now:"Trang Pricing chỉ có giá Shopify.",aft:"Có tab Shopify, Etsy, Boundless. Máy tính phí đổi theo tab."},
+ compare:{t:"Compare: lọc theo nhu cầu",now:"Một bảng dài, phần lớn hai cột đều ✓; dòng “60% lower fees” chưa có nguồn.",aft:"Mở đầu bằng những gì chỉ Teeinblue có, lọc theo nhu cầu, bấm một dòng là thấy tính năng chạy. Giá ghi đúng $49/mo, 100 đơn miễn phí mỗi tháng."}};
 const ORDER=Object.keys(META), byKey=k=>SCENES.find(s=>s.key===k), numOf=k=>ORDER.indexOf(k)+1;
-const PAGES=[["home","Trang chủ","home",["hero","ai-shopper","automation"],[]],["shopify","Shopify","shopify",["demo","mobile"],["ai-shopper","automation"]],["etsy","Etsy","etsy",[],["automation","mobile"]],["boundless","Boundless","boundless",[],["ai-shopper","demo","mobile"]],["features","Features","features",["features-automation"],[]],["integrations","Integrations","integrations",["integrations"],[]],["pricing","Pricing","pricing",["pricing"],[]]];
+const PAGES=[["home","Trang chủ","home",["hero","ai-shopper","automation"],[]],["shopify","Shopify","shopify",["demo","mobile","shopify-builder"],["ai-shopper","automation"]],["etsy","Etsy","etsy",["etsy-flow"],["automation","mobile"]],["boundless","Boundless","boundless",[],["ai-shopper","demo","mobile"]],["features","Features","features",["features-automation"],[]],["integrations","Integrations","integrations",["integrations"],[]],["pricing","Pricing","pricing",["pricing"],[]],["compare","Compare","compare",["compare"],[]]];
+PAGES.forEach(p=>{IDEAS[p[0]]=IDEAS[p[0]]||[]});
 
 const qOf=L=>k=>L.querySelector(`[data-k="${k}"]`);
 function makeNow(sc,img,box){
@@ -567,11 +749,12 @@ if(gif){
   PAGES.forEach(([id,nm,,ch,also])=>{
     const sec=h("section","page-sec",`<h2>${nm}</h2>`+(also.length?`<p class="also-in">Áp dụng chung với trang khác: ${also.map(k=>`<a href="#s${numOf(k)}">${numOf(k)}. ${META[k].t}</a>`).join(", ")}</p>`:""));sec.id=id;main.appendChild(sec);
     ch.forEach(k=>{
-      const sc=byKey(k),m=META[k],n=numOf(k),ft=k==="features-automation",b=h("div","scene",`<div class="sh"><div class="num">${n}</div><div><h2>${sc.title}</h2></div></div>`);b.id="s"+n;sec.appendChild(b);
+      const sc=byKey(k),m=META[k],n=numOf(k),ft=k==="features-automation",b=h("div","scene",`<div class="sh"><div class="num">${n}</div><div><h2>${sc.title}${sc.isNew?' <span class="new">MỚI 22/12</span>':""}</h2></div></div>`);b.id="s"+n;sec.appendChild(b);
       const add=c=>{b.appendChild(c);stages.push([c.a.fr,c.n,960]);if(c.s){stages.push([c.b.fr,c.s,960]);const bar=h("div","bar","<i></i>","margin:0;border-radius:0");c.b.fr.after(bar);play(c.b.fr,c.s,bar.firstChild,c.n)}else stages.push([c.b.fr,c.b.fr.firstChild,1440])};
       if(ft){add(compare(sc,m,{img:sc.fullBefore,live:sc.full}));b.appendChild(h("div","sub2","Thêm nhóm automation khi setup"));add(compare(sc,m,{now:m.now2,aft:m.aft2}))}
       else add(compare(sc,m));
       b.insertAdjacentHTML("beforeend",`<div class="meta"><span><b>Áp dụng:</b> ${sc.where}</span>${sc.proto?`<a href="${sc.proto[0]}">${sc.proto[1]}</a>`:""}${ft?`<span>Khung "Sau khi đổi" đầu tiên bấm thử được.</span><a class="dl" href="gif/${n}-features-try-it.gif" download>⬇ GIF gõ thử</a><a class="dl" href="gif/${n}-${k}.gif" download>⬇ GIF automation</a>`:`<a class="dl" href="gif/${n}-${k}.gif" download>⬇ GIF</a>`}</div>`);
+      b.insertAdjacentHTML("beforeend",botBox(sc));
     });
     if(!IDEAS[id].length)return;
     sec.appendChild(h("h3","idh",`Ý tưởng thêm cho ${id==="home"?"trang chủ":"trang "+nm}`));
